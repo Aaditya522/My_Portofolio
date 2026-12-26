@@ -97,8 +97,8 @@ export default function Canvas3DBackground() {
         mouse.y += (mouse.targetY - mouse.y) * 0.05;
       }
 
-      // Solid Deep Crimson Burgundy background (#790B13) with subtle ivory spotlight
-      ctx.fillStyle = "#790B13";
+      // Solid Deep Crimson Burgundy background (#4A010F) with subtle ivory spotlight
+      ctx.fillStyle = "#4A010F";
       ctx.fillRect(0, 0, width, height);
 
       if (!isMobile) {

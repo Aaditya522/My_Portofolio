@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <!-- Deep Crimson Burgundy Card -->
-  <rect x="32" y="32" width="448" height="448" rx="128" fill="#790B13" />
+  <rect x="32" y="32" width="448" height="448" rx="128" fill="#4A010F" />
   <!-- Warm Ivory Cream Inner Border -->
   <rect x="52" y="52" width="408" height="408" rx="108" fill="none" stroke="#FFF0DC" stroke-opacity="0.45" stroke-width="10" />
   <!-- Monogram MP Text -->

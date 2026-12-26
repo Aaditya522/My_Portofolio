@@ -175,7 +175,7 @@ export default function CustomCursor() {
           <path
             d="M3 3L10.5 21L13.8 13.8L21 10.5L3 3Z"
             fill="#FFF0DC"
-            stroke="#790B13"
+            stroke="#4A010F"
             strokeWidth="1.75"
             strokeLinejoin="round"
           />
