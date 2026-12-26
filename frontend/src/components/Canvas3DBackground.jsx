@@ -66,7 +66,7 @@ export default function Canvas3DBackground() {
         y: (Math.random() - 0.5) * height * 1.5,
         z: Math.random() * 1000 + 100,
         radius: Math.random() * (isMobile ? 1.5 : 2) + 1,
-        color: i % 3 === 0 ? "#8b5cf6" : i % 3 === 1 ? "#06b6d4" : "#d946ef",
+        color: "#FFF0DC",
         vx: (Math.random() - 0.5) * (isMobile ? 0.3 : 0.6),
         vy: (Math.random() - 0.5) * (isMobile ? 0.3 : 0.6),
         vz: (Math.random() - 0.5) * (isMobile ? 0.2 : 0.5),
@@ -77,10 +77,10 @@ export default function Canvas3DBackground() {
     const shapes = isMobile
       ? []
       : [
-          { x: width * 0.15, y: height * 0.25, z: 400, size: 45, rotX: 0, rotY: 0, speedX: 0.005, speedY: 0.008, color: "#8b5cf6" },
-          { x: width * 0.85, y: height * 0.35, z: 500, size: 60, rotX: 0, rotY: 0, speedX: -0.006, speedY: 0.004, color: "#06b6d4" },
-          { x: width * 0.75, y: height * 0.85, z: 350, size: 50, rotX: 0, rotY: 0, speedX: 0.007, speedY: -0.005, color: "#d946ef" },
-          { x: width * 0.12, y: height * 0.75, z: 450, size: 40, rotX: 0, rotY: 0, speedX: -0.004, speedY: -0.006, color: "#3b82f6" },
+          { x: width * 0.15, y: height * 0.25, z: 400, size: 45, rotX: 0, rotY: 0, speedX: 0.005, speedY: 0.008, color: "#FFF0DC" },
+          { x: width * 0.85, y: height * 0.35, z: 500, size: 60, rotX: 0, rotY: 0, speedX: -0.006, speedY: 0.004, color: "#FFF0DC" },
+          { x: width * 0.75, y: height * 0.85, z: 350, size: 50, rotX: 0, rotY: 0, speedX: 0.007, speedY: -0.005, color: "#FFF0DC" },
+          { x: width * 0.12, y: height * 0.75, z: 450, size: 40, rotX: 0, rotY: 0, speedX: -0.004, speedY: -0.006, color: "#FFF0DC" },
         ];
 
     const fov = 400;
@@ -97,22 +97,22 @@ export default function Canvas3DBackground() {
         mouse.y += (mouse.targetY - mouse.y) * 0.05;
       }
 
-      // Background gradient
-      if (isMobile) {
-        ctx.fillStyle = "#020617";
-        ctx.fillRect(0, 0, width, height);
-      } else {
+      // Solid Deep Crimson Burgundy background (#790B13) with subtle ivory spotlight
+      ctx.fillStyle = "#790B13";
+      ctx.fillRect(0, 0, width, height);
+
+      if (!isMobile) {
         const bgGrad = ctx.createRadialGradient(
           mouse.x,
           mouse.y,
-          50,
-          width / 2,
-          height / 2,
-          Math.max(width, height)
+          40,
+          mouse.x,
+          mouse.y,
+          Math.max(width, height) * 0.65
         );
-        bgGrad.addColorStop(0, "#0e0c24");
-        bgGrad.addColorStop(0.5, "#05050a");
-        bgGrad.addColorStop(1, "#020204");
+        bgGrad.addColorStop(0, "rgba(255, 240, 220, 0.09)");
+        bgGrad.addColorStop(0.5, "rgba(255, 240, 220, 0.02)");
+        bgGrad.addColorStop(1, "rgba(255, 240, 220, 0)");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
       }
@@ -138,10 +138,10 @@ export default function Canvas3DBackground() {
         ctx.beginPath();
         ctx.arc(projX, projY, projR, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.min(1, scale * 1.2);
+        ctx.globalAlpha = Math.min(0.75, scale * 0.65);
         if (!isMobile) {
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 10 * scale;
+          ctx.shadowColor = "rgba(255, 240, 220, 0.5)";
+          ctx.shadowBlur = 8 * scale;
         }
         ctx.fill();
         if (!isMobile) {
@@ -163,8 +163,8 @@ export default function Canvas3DBackground() {
               ctx.beginPath();
               ctx.moveTo(p1.x, p1.y);
               ctx.lineTo(p2.x, p2.y);
-              const alpha = (1 - dist / 110) * 0.25 * Math.min(p1.scale, p2.scale);
-              ctx.strokeStyle = p1.color;
+              const alpha = (1 - dist / 110) * 0.16 * Math.min(p1.scale, p2.scale);
+              ctx.strokeStyle = "#FFF0DC";
               ctx.globalAlpha = alpha;
               ctx.lineWidth = 0.8;
               ctx.stroke();
@@ -204,11 +204,11 @@ export default function Canvas3DBackground() {
             [0,4],[1,5],[2,6],[3,7]
           ];
 
-          ctx.globalAlpha = 0.35 * scale;
-          ctx.strokeStyle = s.color;
-          ctx.lineWidth = 1.2;
-          ctx.shadowColor = s.color;
-          ctx.shadowBlur = 15;
+          ctx.globalAlpha = 0.22 * scale;
+          ctx.strokeStyle = "#FFF0DC";
+          ctx.lineWidth = 1.1;
+          ctx.shadowColor = "rgba(255, 240, 220, 0.35)";
+          ctx.shadowBlur = 10;
 
           for (let [e1, e2] of edges) {
             ctx.beginPath();

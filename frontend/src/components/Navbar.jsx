@@ -29,20 +29,18 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/80 py-3.5 shadow-2xl shadow-cyan-950/20"
+          ? "bg-burgundy/95 backdrop-blur-xl border-b border-ivory/20 py-3.5 shadow-xl shadow-burgundy/40"
           : "bg-transparent py-5"
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 flex items-center justify-between max-w-7xl mx-auto">
         {/* Brand Logo */}
         <a href="#hero" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-blue-500 to-cyan-400 p-0.5 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-              <Code2 className="w-5 h-5 text-cyan-400 group-hover:rotate-12 transition-transform" />
-            </div>
+          <div className="w-10 h-10 rounded-xl bg-ivory flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <Code2 className="w-5 h-5 text-burgundy group-hover:rotate-12 transition-transform" />
           </div>
-          <span className="font-extrabold text-xl tracking-tight text-white">
-            My<span className="bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent"> Portfolio</span>
+          <span className="font-display font-bold text-xl tracking-tight text-ivory">
+            My <span className="italic font-semibold">Portfolio</span>
           </span>
         </a>
 
@@ -52,7 +50,7 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-semibold text-slate-300 hover:text-cyan-400 transition-colors"
+              className="text-sm font-medium text-ivory/80 hover:text-ivory relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-ivory hover:after:w-full after:transition-all after:duration-200 transition-colors"
             >
               {link.name}
             </a>
@@ -63,27 +61,28 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <button
             onClick={openEditModal}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/40 shadow-sm transition active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-ivory bg-burgundy hover:bg-ivory/10 border border-ivory/35 hover:border-ivory transition active:scale-95 cursor-pointer"
             title="Edit Portfolio Information in DB"
           >
-            <Pencil className="w-4 h-4 text-cyan-400" />
+            <Pencil className="w-4 h-4 text-ivory" />
             <span>Edit Portfolio</span>
           </button>
 
           <Link
             to={hasWorkspace ? "/dashboard" : "/workspace"}
-            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 shadow-lg shadow-indigo-600/25 transition-all duration-200 active:scale-95"
+            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-burgundy bg-ivory hover:bg-ivory/90 shadow-lg shadow-burgundy/30 transition-all duration-200 active:scale-95"
           >
-            <LayoutDashboard className="w-4 h-4 text-white" />
+            <LayoutDashboard className="w-4 h-4 text-burgundy" />
             <span>{hasWorkspace ? `Workspace (${workspaceId})` : "Enter / Create Workspace"}</span>
-            <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 text-burgundy group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>
 
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-slate-300 hover:text-white p-2 rounded-lg bg-slate-900 border border-slate-800"
+          className="md:hidden text-ivory hover:bg-ivory/10 p-2 rounded-lg bg-burgundy border border-ivory/30 transition"
+          aria-label="Toggle Menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -91,36 +90,36 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-950/95 backdrop-blur-2xl border-b border-slate-800 px-4 py-6 space-y-4 shadow-2xl">
+        <div className="md:hidden bg-burgundy/98 backdrop-blur-2xl border-b border-ivory/25 px-4 py-6 space-y-4 shadow-2xl">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-semibold text-slate-300 hover:text-cyan-400 transition-colors py-1"
+                className="text-base font-semibold text-ivory/85 hover:text-ivory transition-colors py-1"
               >
                 {link.name}
               </a>
             ))}
-            <div className="pt-2 border-t border-slate-800 space-y-2">
+            <div className="pt-3 border-t border-ivory/20 space-y-2.5">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   openEditModal();
                 }}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 bg-slate-900 border border-slate-800 shadow-sm"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-ivory bg-burgundy border border-ivory/35 hover:bg-ivory/10 transition"
               >
-                <Pencil className="w-4 h-4 text-cyan-400" />
+                <Pencil className="w-4 h-4 text-ivory" />
                 <span>Edit Portfolio</span>
               </button>
 
               <Link
                 to={hasWorkspace ? "/dashboard" : "/workspace"}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-cyan-600 shadow-md"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-burgundy bg-ivory hover:bg-ivory/90 shadow-md transition"
               >
-                <LayoutDashboard className="w-4 h-4" />
+                <LayoutDashboard className="w-4 h-4 text-burgundy" />
                 <span>{hasWorkspace ? `Workspace (${workspaceId})` : "Enter / Create Workspace"}</span>
               </Link>
             </div>

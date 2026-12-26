@@ -251,20 +251,20 @@ export default function TaskKanban({ onTasksUpdated }) {
     {
       id: "Pending",
       title: "Pending",
-      color: "border-amber-500/40 text-amber-400 bg-amber-500/10",
-      badge: "bg-amber-500/20 text-amber-300",
+      color: "border-ivory/50 text-ivory bg-ivory/10",
+      badge: "bg-ivory text-burgundy",
     },
     {
       id: "In Progress",
       title: "In Progress",
-      color: "border-blue-500/40 text-blue-400 bg-blue-500/10",
-      badge: "bg-blue-500/20 text-blue-300",
+      color: "border-ivory/70 text-ivory bg-ivory/15",
+      badge: "bg-ivory/20 text-ivory border border-ivory/40",
     },
     {
       id: "Completed",
       title: "Completed",
-      color: "border-emerald-500/40 text-emerald-400 bg-emerald-500/10",
-      badge: "bg-emerald-500/20 text-emerald-300",
+      color: "border-ivory text-burgundy bg-ivory",
+      badge: "bg-ivory/15 text-ivory border border-ivory/70",
     },
   ];
 
@@ -281,31 +281,31 @@ export default function TaskKanban({ onTasksUpdated }) {
   const getPriorityBadge = (priority) => {
     switch (priority) {
       case "High":
-        return "bg-red-500/15 text-red-400 border-red-500/30";
+        return "bg-ivory text-burgundy border-ivory";
       case "Medium":
-        return "bg-amber-500/15 text-amber-400 border-amber-500/30";
+        return "bg-ivory/15 text-ivory border-ivory/60";
       default:
-        return "bg-blue-500/15 text-blue-400 border-blue-500/30";
+        return "bg-burgundy text-ivory border-ivory/35";
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Header with Create Task Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-ivory/25">
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+          <h2 className="text-xl font-bold text-ivory flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-ivory" />
             Task Management Kanban
           </h2>
-          <p className="text-slate-400 text-xs mt-0.5">
+          <p className="text-ivory/75 text-xs mt-0.5">
             Organize developer tasks by status, priority, due dates, Git branches, and attached SQL DB migration files.
           </p>
         </div>
 
         <button
           onClick={handleOpenCreateModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-500/20 transition active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-burgundy bg-ivory hover:bg-ivory/90 shadow-md transition active:scale-95 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>New Task</span>
@@ -314,8 +314,8 @@ export default function TaskKanban({ onTasksUpdated }) {
 
       {/* Kanban Board Columns */}
       {loading ? (
-        <div className="flex items-center justify-center py-16 text-slate-400 gap-3">
-          <Loader2 className="w-6 h-6 animate-spin text-indigo-400" />
+        <div className="flex items-center justify-center py-16 text-ivory/75 gap-3">
+          <Loader2 className="w-6 h-6 animate-spin text-ivory" />
           <span>Loading tasks board...</span>
         </div>
       ) : (
@@ -325,13 +325,13 @@ export default function TaskKanban({ onTasksUpdated }) {
             return (
               <div
                 key={col.id}
-                className="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-col min-h-[420px]"
+                className="bg-burgundy/90 border border-ivory/30 rounded-2xl p-4 flex flex-col min-h-[420px]"
               >
                 {/* Column Header */}
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-ivory/25">
                   <div className="flex items-center gap-2">
                     <span className={`w-2.5 h-2.5 rounded-full ${col.badge}`} />
-                    <h3 className="font-bold text-white text-sm">{col.title}</h3>
+                    <h3 className="font-bold text-ivory text-sm">{col.title}</h3>
                   </div>
                   <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${col.badge}`}>
                     {colTasks.length}
@@ -341,7 +341,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                 {/* Column Task Cards */}
                 <div className="space-y-3 flex-1 overflow-y-auto pr-1">
                   {colTasks.length === 0 ? (
-                    <div className="text-center py-10 border border-dashed border-slate-800 rounded-xl text-slate-500 text-xs">
+                    <div className="text-center py-10 border border-dashed border-ivory/30 rounded-xl text-ivory/60 text-xs">
                       No tasks in {col.title}
                     </div>
                   ) : (
@@ -352,10 +352,10 @@ export default function TaskKanban({ onTasksUpdated }) {
                       >
                         <div className="relative w-full h-full min-h-[175px] duration-500 preserve-3d transition-transform group-hover:[transform:rotateY(180deg)] rounded-2xl">
                           {/* FRONT SIDE: Shows ONLY Task Name, Date, and Priority */}
-                          <div className="absolute inset-0 w-full h-full backface-hidden bg-slate-950 border border-slate-800/90 hover:border-indigo-500/50 rounded-2xl p-4 flex flex-col justify-between shadow-lg transition-colors">
+                          <div className="absolute inset-0 w-full h-full backface-hidden bg-burgundy border border-ivory/35 hover:border-ivory rounded-2xl p-4 flex flex-col justify-between shadow-lg transition-colors">
                             <div className="space-y-3">
                               <div className="flex items-start justify-between gap-2">
-                                <h4 className="font-bold text-slate-100 text-sm leading-snug">
+                                <h4 className="font-bold text-ivory text-sm leading-snug">
                                   {task.title}
                                 </h4>
                                 <span
@@ -367,41 +367,41 @@ export default function TaskKanban({ onTasksUpdated }) {
                                 </span>
                               </div>
 
-                              <div className="space-y-1.5 text-xs text-slate-400">
-                                <div className="flex items-center gap-1.5 text-slate-400">
-                                  <Clock className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                              <div className="space-y-1.5 text-xs text-ivory/75">
+                                <div className="flex items-center gap-1.5 text-ivory/75">
+                                  <Clock className="w-3.5 h-3.5 text-ivory shrink-0" />
                                   <span>Added: {task.createdAt ? formatDDMMYYYY(task.createdAt) : "Recently"}</span>
                                 </div>
                                 {task.dueDate && (
-                                  <div className="flex items-center gap-1.5 text-slate-400">
-                                    <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                  <div className="flex items-center gap-1.5 text-ivory/75">
+                                    <Calendar className="w-3.5 h-3.5 text-ivory/60 shrink-0" />
                                     <span>Due: {formatDDMMYYYY(task.dueDate)}</span>
                                   </div>
                                 )}
                               </div>
                             </div>
 
-                            <div className="pt-3 border-t border-slate-900/90 flex items-center justify-between text-[11px] text-indigo-400 font-medium">
+                            <div className="pt-3 border-t border-ivory/15 flex items-center justify-between text-[11px] text-ivory font-medium">
                               <span className="flex items-center gap-1">
-                                <RotateCw className="w-3 h-3 text-indigo-400 animate-spin" style={{ animationDuration: "4s" }} />
+                                <RotateCw className="w-3 h-3 text-ivory animate-spin" style={{ animationDuration: "4s" }} />
                                 Hover to flip details
                               </span>
-                              <span className="text-[10px] bg-indigo-950/60 border border-indigo-800/40 px-2 py-0.5 rounded-full text-indigo-300">
+                              <span className="text-[10px] bg-ivory text-burgundy px-2 py-0.5 rounded-full font-bold">
                                 3D Info
                               </span>
                             </div>
                           </div>
 
                           {/* BACK SIDE: Detailed info, Branch name, Attached SQL files, & Actions */}
-                          <div className="absolute inset-0 w-full h-full backface-hidden [transform:rotateY(180deg)] bg-[#0F172A] border border-indigo-500/40 rounded-2xl p-3.5 flex flex-col justify-between shadow-2xl overflow-y-auto pr-1">
+                          <div className="absolute inset-0 w-full h-full backface-hidden [transform:rotateY(180deg)] bg-burgundy border-2 border-ivory rounded-2xl p-3.5 flex flex-col justify-between shadow-2xl overflow-y-auto pr-1">
                             <div className="space-y-2">
                               {/* Header Title & Priority */}
-                              <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-800">
+                              <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-ivory/25">
                                 <div>
-                                  <h5 className="font-bold text-slate-200 text-xs truncate max-w-[140px]">
+                                  <h5 className="font-bold text-ivory text-xs truncate max-w-[140px]">
                                     {task.title}
                                   </h5>
-                                  <div className="text-[10px] text-slate-400">
+                                  <div className="text-[10px] text-ivory/75">
                                     Added: {task.createdAt ? formatDDMMYYYY(task.createdAt) : "Recently"}
                                   </div>
                                 </div>
@@ -416,17 +416,17 @@ export default function TaskKanban({ onTasksUpdated }) {
 
                               {/* Git Branch Badge */}
                               {task.branchName && (
-                                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-indigo-950/60 border border-indigo-800/50 text-indigo-300 text-[11px] font-mono font-medium max-w-full">
-                                  <GitBranch className="w-3 h-3 text-indigo-400 shrink-0" />
+                                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-ivory/15 border border-ivory/35 text-ivory text-[11px] font-mono font-medium max-w-full">
+                                  <GitBranch className="w-3 h-3 text-ivory shrink-0" />
                                   <span className="truncate">{task.branchName}</span>
                                 </div>
                               )}
 
                               {/* Attached SQL DB Files Block */}
-                              <div className="bg-slate-950/80 border border-cyan-900/60 rounded-lg p-2 space-y-1">
+                              <div className="bg-ivory/10 border border-ivory/35 rounded-lg p-2 space-y-1">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[9px] font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1">
-                                    <Database className="w-3 h-3 text-cyan-400 shrink-0" />
+                                  <span className="text-[9px] font-bold uppercase tracking-wider text-ivory flex items-center gap-1">
+                                    <Database className="w-3 h-3 text-ivory shrink-0" />
                                     DB Changes (.sql)
                                   </span>
                                   <button
@@ -434,7 +434,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                       e.stopPropagation();
                                       handleOpenEditModal(task);
                                     }}
-                                    className="text-[9px] font-semibold text-cyan-400 hover:underline flex items-center gap-0.5"
+                                    className="text-[9px] font-semibold text-ivory hover:underline flex items-center gap-0.5"
                                   >
                                     <Plus className="w-2.5 h-2.5" />
                                     <span>{Array.isArray(task.sqlAttachments) && task.sqlAttachments.length > 0 ? "More" : "Attach"}</span>
@@ -450,16 +450,16 @@ export default function TaskKanban({ onTasksUpdated }) {
                                           e.stopPropagation();
                                           setPreviewSql({ taskTitle: task.title, file: sqlFile });
                                         }}
-                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-950 border border-cyan-700/70 text-cyan-300 text-[10px] font-mono font-medium hover:bg-cyan-900 transition"
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ivory text-burgundy border border-ivory text-[10px] font-mono font-bold hover:bg-ivory/90 transition"
                                         title="Click to view SQL code diff"
                                       >
-                                        <FileCode className="w-3 h-3 text-cyan-400 shrink-0" />
+                                        <FileCode className="w-3 h-3 text-burgundy shrink-0" />
                                         <span className="truncate max-w-[120px]">{sqlFile.filename}</span>
                                       </button>
                                     ))}
                                   </div>
                                 ) : (
-                                  <div className="text-[10px] text-slate-500 italic">
+                                  <div className="text-[10px] text-ivory/60 italic">
                                     No .sql migration attached
                                   </div>
                                 )}
@@ -467,7 +467,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                             </div>
 
                             {/* Card Actions Footer */}
-                            <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+                            <div className="flex items-center justify-between pt-2 border-t border-ivory/25">
                               <div className="flex items-center gap-1">
                                 {col.id === "In Progress" && (
                                   <button
@@ -475,7 +475,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                       e.stopPropagation();
                                       handleUpdateStatus(task._id, "Pending");
                                     }}
-                                    className="p-1 rounded bg-slate-800 text-slate-400 hover:text-white transition"
+                                    className="p-1 rounded bg-ivory/15 text-ivory hover:bg-ivory hover:text-burgundy transition"
                                     title="Move to Pending"
                                   >
                                     <ArrowLeft className="w-3 h-3" />
@@ -487,7 +487,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                       e.stopPropagation();
                                       handleUpdateStatus(task._id, "In Progress");
                                     }}
-                                    className="p-1 rounded bg-slate-800 text-slate-400 hover:text-white transition"
+                                    className="p-1 rounded bg-ivory/15 text-ivory hover:bg-ivory hover:text-burgundy transition"
                                     title="Move to In Progress"
                                   >
                                     <ArrowLeft className="w-3.5 h-3.5" />
@@ -499,7 +499,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                       e.stopPropagation();
                                       handleUpdateStatus(task._id, "In Progress");
                                     }}
-                                    className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-semibold flex items-center gap-1 hover:bg-blue-500/30 transition"
+                                    className="px-2 py-0.5 rounded bg-ivory text-burgundy text-[10px] font-bold flex items-center gap-1 hover:bg-ivory/90 transition"
                                   >
                                     <span>Start</span>
                                     <ArrowRight className="w-2.5 h-2.5" />
@@ -511,7 +511,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                       e.stopPropagation();
                                       handleUpdateStatus(task._id, "Completed");
                                     }}
-                                    className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold flex items-center gap-1 hover:bg-emerald-500/30 transition"
+                                    className="px-2 py-0.5 rounded bg-ivory text-burgundy text-[10px] font-bold flex items-center gap-1 hover:bg-ivory/90 transition"
                                   >
                                     <span>Complete</span>
                                     <ArrowRight className="w-2.5 h-2.5" />
@@ -525,7 +525,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                     e.stopPropagation();
                                     handleOpenEditModal(task);
                                   }}
-                                  className="p-1 rounded text-slate-400 hover:text-cyan-300 transition"
+                                  className="p-1 rounded text-ivory/75 hover:text-ivory transition"
                                   title="Attach / Edit .sql files"
                                 >
                                   <Database className="w-3.5 h-3.5" />
@@ -535,7 +535,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                     e.stopPropagation();
                                     handleOpenEditModal(task);
                                   }}
-                                  className="p-1 rounded text-slate-400 hover:text-purple-300 transition"
+                                  className="p-1 rounded text-ivory/75 hover:text-ivory transition"
                                   title="Edit Task & Branch"
                                 >
                                   <Pencil className="w-3.5 h-3.5" />
@@ -545,7 +545,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                                     e.stopPropagation();
                                     handleDeleteTask(task._id);
                                   }}
-                                  className="p-1 rounded text-slate-400 hover:text-rose-400 transition"
+                                  className="p-1 rounded text-ivory/75 hover:text-ivory transition"
                                   title="Delete Task"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -566,15 +566,15 @@ export default function TaskKanban({ onTasksUpdated }) {
 
       {/* Create / Edit Task Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="font-bold text-white text-lg">
+        <div className="fixed inset-0 z-50 bg-burgundy/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-burgundy border-2 border-ivory/40 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-ivory/25 pb-3">
+              <h3 className="font-bold text-ivory text-lg">
                 {editingTaskId ? "Edit Task" : "Create New Task"}
               </h3>
               <button
                 onClick={() => setShowModal(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-ivory/75 hover:text-ivory"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -582,7 +582,7 @@ export default function TaskKanban({ onTasksUpdated }) {
 
             <form onSubmit={handleSubmitTask} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-ivory/85 mb-1">
                   Task Title *
                 </label>
                 <input
@@ -591,18 +591,18 @@ export default function TaskKanban({ onTasksUpdated }) {
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Implement Store Delivery DB migration"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/45 focus:outline-none focus:border-ivory"
                 />
               </div>
 
               {/* Git Branch Name Selector & Custom Input */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1 flex items-center justify-between">
+                <label className="block text-xs font-semibold text-ivory/85 mb-1 flex items-center justify-between">
                   <span className="flex items-center gap-1">
-                    <GitBranch className="w-3.5 h-3.5 text-purple-400" />
+                    <GitBranch className="w-3.5 h-3.5 text-ivory" />
                     Git Branch Name (Optional)
                   </span>
-                  <span className="text-[10px] text-slate-400 font-normal">Select or type custom</span>
+                  <span className="text-[10px] text-ivory/75 font-normal">Select or type custom</span>
                 </label>
 
                 {availableBranches.length > 0 && (
@@ -612,7 +612,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                         setFormData({ ...formData, branchName: e.target.value });
                       }
                     }}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-purple-300 font-mono mb-2 focus:outline-none focus:border-purple-500 cursor-pointer"
+                    className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3 py-2 text-xs text-ivory font-mono mb-2 focus:outline-none focus:border-ivory cursor-pointer"
                   >
                     <option value="">-- Quick Select Synced Branch --</option>
                     {availableBranches.map((b) => (
@@ -628,18 +628,18 @@ export default function TaskKanban({ onTasksUpdated }) {
                   value={formData.branchName}
                   onChange={(e) => setFormData({ ...formData, branchName: e.target.value })}
                   placeholder="e.g. feature/aaditya_str_dlvry_staging"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono text-purple-300 placeholder:text-slate-600 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3.5 py-2 text-xs font-mono text-ivory placeholder:text-ivory/45 focus:outline-none focus:border-ivory"
                 />
               </div>
 
               {/* Database Changes (.sql Files) Section */}
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-3">
+              <div className="bg-ivory/5 border border-ivory/25 rounded-xl p-3.5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-                    <Database className="w-4 h-4 text-cyan-400" />
+                  <span className="text-xs font-semibold text-ivory flex items-center gap-1.5">
+                    <Database className="w-4 h-4 text-ivory" />
                     Attach Database Changes (.sql)
                   </span>
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium text-cyan-300 bg-cyan-950 border border-cyan-800/60 hover:bg-cyan-900/80 transition cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium text-burgundy bg-ivory border border-ivory hover:bg-ivory/90 font-bold transition cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload .sql</span>
                     <input
@@ -658,19 +658,19 @@ export default function TaskKanban({ onTasksUpdated }) {
                     {formData.sqlAttachments.map((sqlFile, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center justify-between bg-slate-900 border border-slate-800 px-3 py-2 rounded-lg text-xs font-mono text-cyan-300"
+                        className="flex items-center justify-between bg-burgundy border-2 border-ivory/40 px-3 py-2 rounded-lg text-xs font-mono text-ivory"
                       >
                         <div className="flex items-center gap-2 truncate">
-                          <FileCode className="w-4 h-4 text-cyan-400 shrink-0" />
+                          <FileCode className="w-4 h-4 text-ivory shrink-0" />
                           <span className="truncate">{sqlFile.filename}</span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[10px] text-ivory/60">
                             ({(sqlFile.content || "").split("\n").length} lines)
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleRemoveSqlAttachment(idx)}
-                          className="text-slate-400 hover:text-rose-400 p-1 rounded transition cursor-pointer"
+                          className="text-ivory/75 hover:text-ivory p-1 rounded transition cursor-pointer"
                           title="Remove attachment"
                         >
                           <X className="w-3.5 h-3.5" />
@@ -679,7 +679,7 @@ export default function TaskKanban({ onTasksUpdated }) {
                     ))}
                   </div>
                 ) : (
-                  <div className="text-slate-500 text-[11px] italic text-center py-2 border border-dashed border-slate-800 rounded-lg">
+                  <div className="text-ivory/60 text-[11px] italic text-center py-2 border border-dashed border-ivory/30 rounded-lg">
                     No SQL migration files attached yet.
                   </div>
                 )}
@@ -689,39 +689,39 @@ export default function TaskKanban({ onTasksUpdated }) {
                   <button
                     type="button"
                     onClick={() => setShowRawSqlInput(true)}
-                    className="text-[11px] text-cyan-400 hover:underline inline-flex items-center gap-1"
+                    className="text-[11px] text-ivory hover:underline inline-flex items-center gap-1"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Or paste raw SQL queries manually</span>
                   </button>
                 ) : (
-                  <div className="space-y-2 pt-2 border-t border-slate-800">
+                  <div className="space-y-2 pt-2 border-t border-ivory/25">
                     <input
                       type="text"
                       placeholder="SQL Filename (e.g. 2026_08_15_schema.sql)"
                       value={rawSqlFilename}
                       onChange={(e) => setRawSqlFilename(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-burgundy border-2 border-ivory/40 rounded-lg px-3 py-1.5 text-xs text-ivory placeholder:text-ivory/45 focus:outline-none focus:border-ivory"
                     />
                     <textarea
                       rows={3}
                       placeholder="Paste SQL statements (CREATE TABLE, ALTER TABLE...)"
                       value={rawSqlContent}
                       onChange={(e) => setRawSqlContent(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs font-mono text-cyan-300 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-burgundy border-2 border-ivory/40 rounded-lg p-3 text-xs font-mono text-ivory placeholder:text-ivory/45 focus:outline-none focus:border-ivory"
                     />
                     <div className="flex items-center justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setShowRawSqlInput(false)}
-                        className="px-2.5 py-1 text-xs text-slate-400 hover:text-white"
+                        className="px-2.5 py-1 text-xs text-ivory/75 hover:text-ivory"
                       >
                         Cancel
                       </button>
                       <button
                         type="button"
                         onClick={handleAddRawSql}
-                        className="px-3 py-1 bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white rounded-lg"
+                        className="px-3 py-1 bg-ivory hover:bg-ivory/90 text-xs font-bold text-burgundy rounded-lg"
                       >
                         Add SQL Query
                       </button>
@@ -732,13 +732,13 @@ export default function TaskKanban({ onTasksUpdated }) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ivory/85 mb-1">
                     Priority
                   </label>
                   <select
                     value={formData.priority}
                     onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3 py-2 text-sm text-ivory focus:outline-none focus:border-ivory cursor-pointer"
                   >
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
@@ -747,13 +747,13 @@ export default function TaskKanban({ onTasksUpdated }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-ivory/85 mb-1">
                     Status
                   </label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3 py-2 text-sm text-ivory focus:outline-none focus:border-ivory cursor-pointer"
                   >
                     <option value="Pending">Pending</option>
                     <option value="In Progress">In Progress</option>
@@ -763,29 +763,29 @@ export default function TaskKanban({ onTasksUpdated }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-ivory/85 mb-1">
                   Due Date (Optional)
                 </label>
                 <input
                   type="date"
                   value={formData.dueDate}
                   onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3.5 py-2 text-sm text-ivory focus:outline-none focus:border-ivory"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-ivory/25">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white bg-slate-800 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-medium text-ivory/75 hover:text-ivory bg-ivory/15 text-ivory hover:bg-ivory/25 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md cursor-pointer"
+                  className="px-5 py-2 rounded-xl text-xs font-bold text-burgundy bg-ivory hover:bg-ivory/90 shadow-md cursor-pointer"
                 >
                   {submitting ? "Saving..." : editingTaskId ? "Update Task" : "Save Task"}
                 </button>
@@ -797,54 +797,54 @@ export default function TaskKanban({ onTasksUpdated }) {
 
       {/* Interactive SQL Migration File Code Viewer Modal */}
       {previewSql && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 bg-burgundy/85 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-burgundy border-2 border-ivory/40 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-ivory/25 pb-3">
               <div className="flex items-center gap-2.5">
-                <Database className="w-5 h-5 text-cyan-400 shrink-0" />
+                <Database className="w-5 h-5 text-ivory shrink-0" />
                 <div>
-                  <h3 className="font-mono font-bold text-cyan-300 text-sm">
+                  <h3 className="font-mono font-bold text-ivory text-sm">
                     {previewSql.file?.filename || "database_changes.sql"}
                   </h3>
-                  <p className="text-slate-400 text-[11px]">
-                    Attached to task: <span className="text-slate-200">{previewSql.taskTitle}</span>
+                  <p className="text-ivory/75 text-[11px]">
+                    Attached to task: <span className="text-ivory">{previewSql.taskTitle}</span>
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setPreviewSql(null)}
-                className="text-slate-400 hover:text-white"
+                className="text-ivory/75 hover:text-ivory"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Actions Bar */}
-            <div className="flex items-center justify-between bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">
-              <span className="text-xs text-slate-400 font-mono">
+            <div className="flex items-center justify-between bg-burgundy px-4 py-2 rounded-xl border border-slate-800">
+              <span className="text-xs text-ivory/75 font-mono">
                 {(previewSql.file?.content || "").split("\n").length} Lines • SQL Migration Query
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleCopySqlToClipboard(previewSql.file?.content)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-ivory/15 hover:bg-ivory text-ivory hover:text-burgundy transition cursor-pointer"
                 >
                   {copiedSql ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-slate-400" />
+                      <Copy className="w-3.5 h-3.5 opacity-80" />
                       <span>Copy SQL</span>
                     </>
                   )}
                 </button>
                 <button
                   onClick={() => handleDownloadSqlFile(previewSql.file?.filename, previewSql.file?.content)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-ivory hover:bg-ivory/90 text-burgundy transition cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download .sql</span>
@@ -853,15 +853,15 @@ export default function TaskKanban({ onTasksUpdated }) {
             </div>
 
             {/* SQL Content Box */}
-            <div className="flex-1 overflow-y-auto bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs text-cyan-300 leading-relaxed whitespace-pre-wrap selection:bg-cyan-900 selection:text-white">
+            <div className="flex-1 overflow-y-auto bg-burgundy border border-ivory/35 rounded-xl p-4 font-mono text-xs text-ivory leading-relaxed whitespace-pre-wrap selection:bg-ivory selection:text-burgundy">
               {previewSql.file?.content || "-- Empty SQL file"}
             </div>
 
             {/* Close Footer */}
-            <div className="flex items-center justify-end pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-end pt-2 border-t border-ivory/25">
               <button
                 onClick={() => setPreviewSql(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-xl"
+                className="px-4 py-2 bg-ivory hover:bg-ivory/90 text-burgundy text-xs font-medium rounded-xl"
               >
                 Close Preview
               </button>

@@ -15,7 +15,7 @@ import Canvas3DBackground from "../components/Canvas3DBackground";
 
 export default function Portfolio() {
   return (
-    <div className="bg-[#05050a] text-slate-100 min-h-screen selection:bg-violet-600 selection:text-white relative overflow-x-hidden">
+    <div className="bg-burgundy text-ivory min-h-screen selection:bg-ivory selection:text-burgundy relative overflow-x-hidden">
       {/* Interactive WebGL / Canvas 3D Background */}
       <Canvas3DBackground />
 

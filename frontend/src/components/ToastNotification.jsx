@@ -12,16 +12,16 @@ export default function ToastNotification() {
   return (
     <div className="fixed top-5 right-5 z-50 max-w-md w-full px-4 animate-in slide-in-from-top-4 fade-in duration-300 pointer-events-auto">
       <div
-        className={`flex items-start gap-3 p-4 rounded-2xl border shadow-xl backdrop-blur-xl transition-all duration-300 ${
+        className={`flex items-start gap-3 p-4 rounded-2xl shadow-2xl backdrop-blur-xl transition-all duration-300 ${
           isSuccess
-            ? "bg-slate-900/90 text-white border-emerald-500/40 shadow-emerald-500/10"
-            : "bg-red-950/90 text-white border-red-500/40 shadow-red-500/10"
+            ? "bg-ivory text-burgundy border-2 border-burgundy"
+            : "bg-burgundy text-ivory border-2 border-dashed border-ivory"
         }`}
       >
         {/* Icon */}
         <div
           className={`p-2 rounded-xl shrink-0 ${
-            isSuccess ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"
+            isSuccess ? "bg-burgundy text-ivory" : "bg-ivory text-burgundy"
           }`}
         >
           {isSuccess ? <CheckCircle2 className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
@@ -29,10 +29,14 @@ export default function ToastNotification() {
 
         {/* Message Content */}
         <div className="flex-1 pt-0.5">
-          <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-1.5 mb-0.5">
+          <h4
+            className={`text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 mb-0.5 ${
+              isSuccess ? "text-burgundy/75" : "text-ivory/75"
+            }`}
+          >
             <span>{isSuccess ? "Success Notification" : "Action Alert"}</span>
           </h4>
-          <p className="text-sm font-semibold text-white leading-snug">
+          <p className="text-sm font-semibold leading-snug">
             {notification.message}
           </p>
         </div>
@@ -40,7 +44,11 @@ export default function ToastNotification() {
         {/* Close Button */}
         <button
           onClick={closeNotification}
-          className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition shrink-0"
+          className={`p-1 rounded-lg transition shrink-0 cursor-pointer ${
+            isSuccess
+              ? "hover:bg-burgundy/10 text-burgundy/70 hover:text-burgundy"
+              : "hover:bg-ivory/15 text-ivory/70 hover:text-ivory"
+          }`}
           title="Dismiss notification"
         >
           <X className="w-4 h-4" />

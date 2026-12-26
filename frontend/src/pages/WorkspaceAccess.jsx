@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 export default function WorkspaceAccess() {
-  const [activeTab, setActiveTab] = useState("create"); // 'create' | 'enter'
+  const [activeTab, setActiveTab] = useState("create");
   const [customIdInput, setCustomIdInput] = useState("");
   const [createPassword, setCreatePassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -146,67 +146,48 @@ export default function WorkspaceAccess() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Decorative Gradients */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-600/15 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[350px] h-[350px] bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none" />
+    <div className="min-h-screen bg-burgundy text-ivory flex flex-col items-center justify-center p-4 relative overflow-hidden">
+      {/* Subtle Ambient Light */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-ivory/[0.06] blur-[150px] rounded-full pointer-events-none" />
 
       <div className="w-full max-w-xl relative z-10">
         {/* Header Branding */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-indigo-500 p-0.5 shadow-xl shadow-emerald-500/20 mb-4">
-            <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <Code2 className="w-7 h-7 text-emerald-400" />
-            </div>
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-ivory text-burgundy shadow-xl mb-4">
+            <Code2 className="w-7 h-7" />
           </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight sm:text-4xl">
-            Application Workspace
+          <h1 className="font-display text-3xl font-bold text-ivory tracking-tight sm:text-4xl">
+            Application <span className="italic font-semibold">Workspace</span>
           </h1>
-          <p className="mt-2 text-sm text-slate-400 max-w-md mx-auto">
+          <p className="mt-2 text-sm text-ivory/75 max-w-md mx-auto">
             Secure, password-protected developer workspaces. Create or unlock your workspace with your unique credentials.
           </p>
         </div>
 
-        {/* Card Container */}
-        <div className="bg-slate-900/90 border border-slate-800 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50">
+        {/* Card Container (Warm Ivory Cream) */}
+        <div className="bg-ivory text-burgundy border-2 border-ivory rounded-2xl p-6 sm:p-8 shadow-2xl">
           {/* Active Workspace Banner */}
           {workspaceId && (
-            <div
-              className={`mb-6 p-4 rounded-xl border flex items-center justify-between transition ${
-                isUnlocked
-                  ? "bg-emerald-500/10 border-emerald-500/30"
-                  : "bg-amber-500/10 border-amber-500/30"
-              }`}
-            >
-              <div>
+            <div className="mb-6 p-4 rounded-xl border border-burgundy/30 bg-burgundy/10 flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span
-                    className={`text-[11px] font-semibold uppercase tracking-wider ${
-                      isUnlocked ? "text-emerald-300" : "text-amber-400"
-                    }`}
-                  >
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-burgundy">
                     Active Workspace ID
                   </span>
-                  <span
-                    className={`px-2 py-0.2 rounded text-[10px] font-bold ${
-                      isUnlocked
-                        ? "bg-emerald-500/20 text-emerald-300"
-                        : "bg-amber-500/20 text-amber-300"
-                    }`}
-                  >
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-burgundy text-ivory">
                     {isUnlocked ? "Unlocked" : "Locked"}
                   </span>
                 </div>
-                <div className="text-sm font-mono text-white font-bold">{workspaceId}</div>
+                <div className="text-sm font-mono text-burgundy font-bold truncate">{workspaceId}</div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 {isUnlocked ? (
                   <>
                     <button
                       type="button"
                       onClick={lockWorkspace}
-                      className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold transition flex items-center gap-1.5"
+                      className="px-3 py-2 rounded-xl bg-ivory border border-burgundy/35 hover:bg-burgundy/10 text-burgundy text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
                       title="Lock workspace"
                     >
                       <Lock className="w-3.5 h-3.5" />
@@ -215,7 +196,7 @@ export default function WorkspaceAccess() {
                     <button
                       type="button"
                       onClick={() => navigate("/dashboard")}
-                      className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition shadow-md shadow-emerald-600/20 flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-xl bg-burgundy text-ivory text-xs font-bold hover:bg-burgundy/90 transition shadow-md flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Open Dashboard</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -225,7 +206,7 @@ export default function WorkspaceAccess() {
                   <button
                     type="button"
                     onClick={() => handleQuickSelectWorkspace(workspaceId)}
-                    className="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-500 transition shadow-md shadow-amber-600/20 flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-burgundy text-ivory text-xs font-bold hover:bg-burgundy/90 transition shadow-md flex items-center gap-1.5 cursor-pointer"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>Enter Password</span>
@@ -236,17 +217,17 @@ export default function WorkspaceAccess() {
           )}
 
           {/* Mode Switcher Tabs */}
-          <div className="grid grid-cols-2 gap-2 p-1.5 bg-slate-950 border border-slate-800/80 rounded-xl mb-6">
+          <div className="grid grid-cols-2 gap-2 p-1.5 bg-burgundy/10 border border-burgundy/25 rounded-xl mb-6">
             <button
               type="button"
               onClick={() => {
                 setActiveTab("create");
                 setError("");
               }}
-              className={`py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 ${
+              className={`py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === "create"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-burgundy text-ivory shadow-md"
+                  : "text-burgundy/75 hover:text-burgundy"
               }`}
             >
               <PlusCircle className="w-4 h-4" />
@@ -259,10 +240,10 @@ export default function WorkspaceAccess() {
                 setActiveTab("enter");
                 setError("");
               }}
-              className={`py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 ${
+              className={`py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === "enter"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-burgundy text-ivory shadow-md"
+                  : "text-burgundy/75 hover:text-burgundy"
               }`}
             >
               <FolderKey className="w-4 h-4" />
@@ -271,8 +252,7 @@ export default function WorkspaceAccess() {
           </div>
 
           {error && (
-            <div className="mb-5 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-medium flex items-center gap-2">
-              <span>⚠️</span>
+            <div className="mb-5 p-3 rounded-xl bg-ivory border-2 border-dashed border-burgundy text-burgundy text-xs font-semibold flex items-center gap-2">
               <span>{error}</span>
             </div>
           )}
@@ -281,16 +261,16 @@ export default function WorkspaceAccess() {
           {activeTab === "create" && (
             <form onSubmit={handleCreateCustomWorkspace} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider flex items-center justify-between">
+                <label className="block text-xs font-bold text-burgundy mb-2 uppercase tracking-wider flex items-center justify-between">
                   <span>Unique Workspace ID</span>
-                  <span className="text-slate-500 text-[11px] normal-case font-normal">
+                  <span className="text-burgundy/65 text-[11px] normal-case font-normal">
                     lowercase, numbers, dashes
                   </span>
                 </label>
 
                 <div className="relative flex items-center">
-                  <div className="absolute left-3.5 text-slate-400 pointer-events-none">
-                    <KeyRound className="w-5 h-5 text-emerald-400" />
+                  <div className="absolute left-3.5 text-burgundy pointer-events-none">
+                    <KeyRound className="w-5 h-5" />
                   </div>
                   <input
                     type="text"
@@ -300,16 +280,16 @@ export default function WorkspaceAccess() {
                       setError("");
                     }}
                     placeholder="e.g. dev_workspace_alpha"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-11 pr-24 py-3 text-white text-sm font-mono placeholder:text-slate-600 focus:outline-none transition shadow-inner"
+                    className="w-full bg-ivory border border-burgundy/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 rounded-xl pl-11 pr-24 py-3 text-burgundy text-sm font-mono placeholder:text-burgundy/45 focus:outline-none transition"
                   />
                   {customIdInput && (
                     <button
                       type="button"
                       onClick={() => handleCopy(customIdInput)}
-                      className="absolute right-2 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1 transition"
+                      className="absolute right-2 px-2.5 py-1 rounded-lg bg-burgundy text-ivory hover:bg-burgundy/90 text-xs font-medium flex items-center gap-1 transition cursor-pointer"
                     >
                       {copied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -320,15 +300,15 @@ export default function WorkspaceAccess() {
 
               {/* Password Field */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider flex items-center justify-between">
+                <label className="block text-xs font-bold text-burgundy mb-2 uppercase tracking-wider flex items-center justify-between">
                   <span>Workspace Password</span>
-                  <span className="text-slate-500 text-[11px] normal-case font-normal">
+                  <span className="text-burgundy/65 text-[11px] normal-case font-normal">
                     min. 4 characters
                   </span>
                 </label>
                 <div className="relative flex items-center">
-                  <div className="absolute left-3.5 text-slate-400 pointer-events-none">
-                    <Lock className="w-4 h-4 text-emerald-400" />
+                  <div className="absolute left-3.5 text-burgundy pointer-events-none">
+                    <Lock className="w-4 h-4" />
                   </div>
                   <input
                     type={showCreatePassword ? "text" : "password"}
@@ -338,12 +318,12 @@ export default function WorkspaceAccess() {
                       setError("");
                     }}
                     placeholder="Create a strong password"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-11 pr-11 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none transition shadow-inner"
+                    className="w-full bg-ivory border border-burgundy/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 rounded-xl pl-11 pr-11 py-3 text-burgundy text-sm placeholder:text-burgundy/45 focus:outline-none transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowCreatePassword(!showCreatePassword)}
-                    className="absolute right-3 p-1 text-slate-400 hover:text-slate-200 transition"
+                    className="absolute right-3 p-1 text-burgundy/70 hover:text-burgundy transition cursor-pointer"
                   >
                     {showCreatePassword ? (
                       <EyeOff className="w-4 h-4" />
@@ -356,12 +336,12 @@ export default function WorkspaceAccess() {
 
               {/* Confirm Password Field */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-burgundy mb-2 uppercase tracking-wider">
                   Confirm Password
                 </label>
                 <div className="relative flex items-center">
-                  <div className="absolute left-3.5 text-slate-400 pointer-events-none">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <div className="absolute left-3.5 text-burgundy pointer-events-none">
+                    <ShieldCheck className="w-4 h-4" />
                   </div>
                   <input
                     type={showConfirmPassword ? "text" : "password"}
@@ -371,12 +351,12 @@ export default function WorkspaceAccess() {
                       setError("");
                     }}
                     placeholder="Re-enter password to verify"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-11 pr-11 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none transition shadow-inner"
+                    className="w-full bg-ivory border border-burgundy/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 rounded-xl pl-11 pr-11 py-3 text-burgundy text-sm placeholder:text-burgundy/45 focus:outline-none transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 p-1 text-slate-400 hover:text-slate-200 transition"
+                    className="absolute right-3 p-1 text-burgundy/70 hover:text-burgundy transition cursor-pointer"
                   >
                     {showConfirmPassword ? (
                       <EyeOff className="w-4 h-4" />
@@ -391,7 +371,7 @@ export default function WorkspaceAccess() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy/90 disabled:opacity-50 text-ivory font-bold text-sm transition shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -409,9 +389,9 @@ export default function WorkspaceAccess() {
                 <button
                   type="button"
                   onClick={handleGenerateRandomId}
-                  className="w-full sm:w-auto py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition flex items-center justify-center gap-2 active:scale-95 shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto py-3 px-4 rounded-xl bg-ivory hover:bg-burgundy/10 border border-burgundy/40 text-burgundy font-bold text-xs transition flex items-center justify-center gap-2 active:scale-95 shrink-0 cursor-pointer"
                 >
-                  <RefreshCw className="w-4 h-4 text-amber-400" />
+                  <RefreshCw className="w-4 h-4" />
                   <span>Auto-Generate</span>
                 </button>
               </div>
@@ -422,12 +402,12 @@ export default function WorkspaceAccess() {
           {activeTab === "enter" && (
             <form onSubmit={handleEnterWorkspace} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-burgundy mb-2 uppercase tracking-wider">
                   Workspace ID
                 </label>
                 <div className="relative flex items-center">
-                  <div className="absolute left-3.5 text-slate-400 pointer-events-none">
-                    <FolderKey className="w-5 h-5 text-teal-400" />
+                  <div className="absolute left-3.5 text-burgundy pointer-events-none">
+                    <FolderKey className="w-5 h-5" />
                   </div>
                   <input
                     type="text"
@@ -437,18 +417,18 @@ export default function WorkspaceAccess() {
                       setError("");
                     }}
                     placeholder="Type your existing Workspace ID"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-11 pr-4 py-3 text-white text-sm font-mono placeholder:text-slate-600 focus:outline-none transition shadow-inner"
+                    className="w-full bg-ivory border border-burgundy/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 rounded-xl pl-11 pr-4 py-3 text-burgundy text-sm font-mono placeholder:text-burgundy/45 focus:outline-none transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-burgundy mb-2 uppercase tracking-wider">
                   Workspace Password
                 </label>
                 <div className="relative flex items-center">
-                  <div className="absolute left-3.5 text-slate-400 pointer-events-none">
-                    <Lock className="w-4 h-4 text-teal-400" />
+                  <div className="absolute left-3.5 text-burgundy pointer-events-none">
+                    <Lock className="w-4 h-4" />
                   </div>
                   <input
                     ref={enterPasswordInputRef}
@@ -459,12 +439,12 @@ export default function WorkspaceAccess() {
                       setError("");
                     }}
                     placeholder="Enter workspace password"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-11 pr-11 py-3 text-white text-sm placeholder:text-slate-600 focus:outline-none transition shadow-inner"
+                    className="w-full bg-ivory border border-burgundy/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 rounded-xl pl-11 pr-11 py-3 text-burgundy text-sm placeholder:text-burgundy/45 focus:outline-none transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowEnterPassword(!showEnterPassword)}
-                    className="absolute right-3 p-1 text-slate-400 hover:text-slate-200 transition"
+                    className="absolute right-3 p-1 text-burgundy/70 hover:text-burgundy transition cursor-pointer"
                   >
                     {showEnterPassword ? (
                       <EyeOff className="w-4 h-4" />
@@ -478,7 +458,7 @@ export default function WorkspaceAccess() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy/90 disabled:opacity-50 text-ivory font-bold text-sm transition shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -497,25 +477,25 @@ export default function WorkspaceAccess() {
 
           {/* Saved Workspaces History List */}
           {savedWorkspaces.length > 0 && (
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+            <div className="mt-8 pt-6 border-t border-burgundy/20">
+              <div className="text-xs font-bold text-burgundy/75 uppercase tracking-wider mb-3">
                 Your Recent / Saved Workspaces
               </div>
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                 {savedWorkspaces.map((savedId) => (
                   <div
                     key={savedId}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-emerald-500/50 transition group"
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-burgundy/5 border border-burgundy/25 hover:border-burgundy transition group"
                   >
                     <button
                       type="button"
                       onClick={() => handleQuickSelectWorkspace(savedId)}
-                      className="flex items-center gap-2.5 text-left font-mono text-xs font-semibold text-slate-200 group-hover:text-emerald-400 transition flex-1 truncate"
+                      className="flex items-center gap-2.5 text-left font-mono text-xs font-bold text-burgundy transition flex-1 truncate cursor-pointer"
                     >
-                      <KeyRound className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400" />
+                      <KeyRound className="w-3.5 h-3.5 text-burgundy/75" />
                       <span className="truncate">{savedId}</span>
                       {savedId === workspaceId && isUnlocked && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-burgundy text-ivory">
                           Active
                         </span>
                       )}
@@ -525,7 +505,7 @@ export default function WorkspaceAccess() {
                       <button
                         type="button"
                         onClick={() => handleQuickSelectWorkspace(savedId)}
-                        className="px-2.5 py-1 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 text-emerald-400 hover:text-white text-[11px] font-bold transition flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-burgundy text-ivory hover:bg-burgundy/90 text-[11px] font-bold transition flex items-center gap-1 cursor-pointer"
                       >
                         <Lock className="w-3 h-3" />
                         <span>Unlock</span>
@@ -533,7 +513,7 @@ export default function WorkspaceAccess() {
                       <button
                         type="button"
                         onClick={() => removeSavedWorkspace(savedId)}
-                        className="p-1 rounded-lg text-slate-500 hover:text-red-400 transition"
+                        className="p-1 rounded-lg text-burgundy/65 hover:text-burgundy hover:bg-burgundy/10 transition cursor-pointer"
                         title="Remove from saved history"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -546,8 +526,8 @@ export default function WorkspaceAccess() {
           )}
 
           {/* Helper info footer */}
-          <div className="mt-6 pt-5 border-t border-slate-800/80 flex items-start gap-3 text-slate-400 text-xs">
-            <ShieldCheck className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+          <div className="mt-6 pt-5 border-t border-burgundy/20 flex items-start gap-3 text-burgundy/80 text-xs">
+            <ShieldCheck className="w-5 h-5 text-burgundy shrink-0 mt-0.5" />
             <p>
               Each workspace is protected with bcrypt password encryption. You must enter your workspace password each time to unlock your tasks, expenses, and GitHub branches.
             </p>
@@ -558,7 +538,7 @@ export default function WorkspaceAccess() {
         <div className="text-center mt-6">
           <button
             onClick={() => navigate("/")}
-            className="text-xs text-slate-500 hover:text-slate-300 transition underline cursor-pointer"
+            className="text-xs font-semibold text-ivory/80 hover:text-ivory transition underline underline-offset-4 cursor-pointer"
           >
             ← Back to Public Portfolio
           </button>

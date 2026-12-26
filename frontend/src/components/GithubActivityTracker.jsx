@@ -261,26 +261,26 @@ export default function GithubActivityTracker() {
   const getStatusBadgeClass = (status) => {
     switch (status) {
       case "MERGED":
-        return "bg-teal-500/15 text-teal-300 border-teal-500/30";
+        return "bg-ivory text-burgundy border-ivory";
       case "ACTIVE":
-        return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+        return "bg-ivory/15 text-ivory border-ivory/60";
       case "CLOSED":
-        return "bg-slate-800 text-slate-400 border-slate-700";
+        return "bg-burgundy text-ivory/75 border-ivory/35 border-dashed";
       default:
-        return "bg-slate-800 text-slate-300 border-slate-700";
+        return "bg-burgundy text-ivory border-ivory/40";
     }
   };
 
   const getChangeTypeBadge = (type) => {
     switch (type) {
       case "added":
-        return <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded text-[10px] font-bold">A</span>;
+        return <span className="bg-ivory text-burgundy border border-ivory px-1.5 py-0.5 rounded text-[10px] font-bold">A</span>;
       case "deleted":
-        return <span className="bg-rose-500/20 text-rose-400 border border-rose-500/30 px-1.5 py-0.5 rounded text-[10px] font-bold">D</span>;
+        return <span className="bg-burgundy text-ivory border border-dashed border-ivory px-1.5 py-0.5 rounded text-[10px] font-bold">D</span>;
       case "renamed":
-        return <span className="bg-purple-500/20 text-purple-400 border border-purple-500/30 px-1.5 py-0.5 rounded text-[10px] font-bold">R</span>;
+        return <span className="bg-ivory/20 text-ivory border border-ivory/60 px-1.5 py-0.5 rounded text-[10px] font-bold">R</span>;
       default:
-        return <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded text-[10px] font-bold">M</span>;
+        return <span className="bg-ivory/10 text-ivory border border-ivory/45 px-1.5 py-0.5 rounded text-[10px] font-bold">M</span>;
     }
   };
 
@@ -288,7 +288,7 @@ export default function GithubActivityTracker() {
   const renderPatchDiff = (patch) => {
     if (!patch) {
       return (
-        <div className="p-3 text-xs text-slate-500 italic bg-slate-950 rounded-lg">
+        <div className="p-3 text-xs text-ivory/60 italic bg-burgundy rounded-lg">
           No detailed patch diff provided by GitHub for this file.
         </div>
       );
@@ -296,20 +296,20 @@ export default function GithubActivityTracker() {
 
     const lines = patch.split("\n");
     return (
-      <div className="bg-slate-950 font-mono text-xs overflow-x-auto rounded-lg border border-slate-800 p-2 leading-relaxed">
+      <div className="bg-burgundy font-mono text-xs overflow-x-auto rounded-lg border border-ivory/30 p-2 leading-relaxed">
         {lines.map((line, idx) => {
-          let lineStyle = "text-slate-300";
+          let lineStyle = "text-ivory/85";
           let bgStyle = "";
 
           if (line.startsWith("+") && !line.startsWith("+++")) {
-            lineStyle = "text-emerald-300";
-            bgStyle = "bg-emerald-950/30 border-l-2 border-emerald-500 pl-1";
+            lineStyle = "text-burgundy font-medium";
+            bgStyle = "bg-ivory border-l-2 border-ivory pl-1";
           } else if (line.startsWith("-") && !line.startsWith("---")) {
-            lineStyle = "text-rose-300";
-            bgStyle = "bg-rose-950/30 border-l-2 border-rose-500 pl-1";
+            lineStyle = "text-ivory/80 line-through";
+            bgStyle = "bg-ivory/10 border-l-2 border-dashed border-ivory pl-1";
           } else if (line.startsWith("@@")) {
-            lineStyle = "text-purple-400 font-semibold";
-            bgStyle = "bg-purple-950/20 pl-1 py-0.5 my-0.5";
+            lineStyle = "text-ivory font-bold";
+            bgStyle = "bg-ivory/15 pl-1 py-0.5 my-0.5";
           }
 
           return (
@@ -325,35 +325,35 @@ export default function GithubActivityTracker() {
   return (
     <div className="space-y-6 pt-4">
       {/* Top Banner & Sync Bar */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-burgundy border border-ivory/35 rounded-2xl p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-ivory/[0.04] rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-2">
-              <FolderGit2 className="w-3.5 h-3.5 text-indigo-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory/15 border border-ivory/35 text-ivory text-xs font-semibold uppercase tracking-wider mb-2">
+              <FolderGit2 className="w-3.5 h-3.5 text-ivory" />
               <span>GitHub Activity & Commit Tracking</span>
             </div>
-            <h2 className="text-2xl font-extrabold text-white flex items-center gap-2.5">
+            <h2 className="text-2xl font-extrabold text-ivory flex items-center gap-2.5">
               <span>Developer Commit Dashboard</span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-indigo-300 border border-slate-700 font-mono font-bold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-ivory text-burgundy border border-ivory font-mono font-bold">
                 {syncStatus?.configuredPrefix || "aaditya"}
               </span>
             </h2>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400 mt-2">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ivory/75 mt-2">
               <span className="flex items-center gap-1.5">
-                <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
-                Author: <strong className="text-slate-200">{syncStatus?.configuredUsername || "Aaditya522"}</strong>
+                <UserCheck className="w-3.5 h-3.5 text-ivory" />
+                Author: <strong className="text-ivory">{syncStatus?.configuredUsername || "Aaditya522"}</strong>
               </span>
               <span className="flex items-center gap-1.5">
-                <FolderGit2 className="w-3.5 h-3.5 text-indigo-400" />
-                Repo: <strong className="text-slate-200">{syncStatus?.configuredRepo || "bhawanbaweja/kits-staging-new"}</strong>
+                <FolderGit2 className="w-3.5 h-3.5 text-ivory" />
+                Repo: <strong className="text-ivory">{syncStatus?.configuredRepo || "bhawanbaweja/kits-staging-new"}</strong>
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                <Clock className="w-3.5 h-3.5 text-ivory" />
                 Last Synced:{" "}
-                <strong className="text-slate-300">
+                <strong className="text-ivory/85">
                   {syncStatus?.lastSyncTime
                     ? new Date(syncStatus.lastSyncTime).toLocaleString("en-US", {
                         day: "numeric",
@@ -371,7 +371,7 @@ export default function GithubActivityTracker() {
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={() => setShowConfigModal(true)}
-              className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+              className="p-2.5 rounded-xl bg-ivory/15 hover:bg-ivory text-ivory hover:text-burgundy transition cursor-pointer"
               title="Configure Target Repository & Identity"
             >
               <Settings className="w-4 h-4" />
@@ -380,7 +380,7 @@ export default function GithubActivityTracker() {
             <button
               onClick={() => handleSync()}
               disabled={syncing}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 shadow-lg shadow-indigo-600/25 transition active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-burgundy bg-ivory hover:bg-ivory/90 disabled:opacity-60 shadow-lg transition active:scale-95 cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
               <span>{syncing ? "Syncing GitHub Activity..." : "Sync GitHub Activity"}</span>
@@ -393,25 +393,25 @@ export default function GithubActivityTracker() {
           <div
             className={`mt-4 p-3.5 rounded-xl border text-xs flex items-center justify-between gap-3 shadow-lg transition ${
               syncBanner.type === "info"
-                ? "bg-cyan-950/80 border-cyan-500/40 text-cyan-200 shadow-cyan-950/30"
+                ? "bg-ivory text-burgundy border-ivory"
                 : syncBanner.type === "success"
-                ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-200 shadow-emerald-950/30"
-                : "bg-rose-950/80 border-rose-500/40 text-rose-200 shadow-rose-950/30"
+                ? "bg-ivory text-burgundy border-ivory"
+                : "bg-burgundy text-ivory border-2 border-dashed border-ivory"
             }`}
           >
             <div className="flex items-center gap-2.5">
               {syncBanner.type === "info" ? (
-                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-burgundy shrink-0" />
               ) : syncBanner.type === "success" ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-burgundy shrink-0" />
               ) : (
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                <AlertCircle className="w-4 h-4 text-ivory shrink-0" />
               )}
               <span className="font-medium">{syncBanner.message}</span>
             </div>
             <button
               onClick={() => setSyncBanner(null)}
-              className="text-slate-400 hover:text-white transition p-0.5 rounded-md hover:bg-slate-800/50 cursor-pointer"
+              className="opacity-75 hover:opacity-100 transition p-0.5 rounded-md cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -419,38 +419,38 @@ export default function GithubActivityTracker() {
         )}
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-800/80">
-          <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-indigo-500/30">
-            <div className="text-xs text-slate-400 font-medium">Aaditya Branches</div>
-            <div className="text-xl font-bold text-white mt-0.5">{branches.length}</div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-ivory/20">
+          <div className="bg-ivory/5 border border-ivory/25 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-ivory/70">
+            <div className="text-xs text-ivory/75 font-medium">Aaditya Branches</div>
+            <div className="text-xl font-bold text-ivory mt-0.5">{branches.length}</div>
           </div>
-          <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-indigo-500/30">
-            <div className="text-xs text-slate-400 font-medium">Tracked Commits</div>
-            <div className="text-xl font-bold text-indigo-400 mt-0.5">{totalCommitsCount}</div>
+          <div className="bg-ivory/5 border border-ivory/25 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-ivory/70">
+            <div className="text-xs text-ivory/75 font-medium">Tracked Commits</div>
+            <div className="text-xl font-bold text-ivory mt-0.5">{totalCommitsCount}</div>
           </div>
-          <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-emerald-500/30">
-            <div className="text-xs text-slate-400 font-medium">Lines Added</div>
-            <div className="text-xl font-bold text-emerald-400 mt-0.5">+{totalAdditionsCount.toLocaleString()}</div>
+          <div className="bg-ivory/5 border border-ivory/25 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-ivory/70">
+            <div className="text-xs text-ivory/75 font-medium">Lines Added</div>
+            <div className="text-xl font-bold text-ivory mt-0.5">+{totalAdditionsCount.toLocaleString()}</div>
           </div>
-          <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-rose-500/30">
-            <div className="text-xs text-slate-400 font-medium">Lines Removed</div>
-            <div className="text-xl font-bold text-rose-400 mt-0.5">-{totalDeletionsCount.toLocaleString()}</div>
+          <div className="bg-ivory/5 border border-ivory/25 rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 hover:border-ivory/70">
+            <div className="text-xs text-ivory/75 font-medium">Lines Removed</div>
+            <div className="text-xl font-bold text-ivory/80 mt-0.5">-{totalDeletionsCount.toLocaleString()}</div>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/60 p-4 border border-slate-800 rounded-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-burgundy p-4 border border-ivory/30 rounded-2xl">
         {/* Status Filter Buttons */}
-        <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className="flex items-center gap-1.5 bg-burgundy p-1 rounded-xl border border-ivory/30">
           {["ALL", "ACTIVE", "MERGED", "CLOSED"].map((st) => (
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 statusFilter === st
-                  ? "bg-indigo-600 text-white font-bold shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-ivory text-burgundy font-bold shadow-sm"
+                  : "text-ivory/75 hover:text-ivory"
               }`}
             >
               {st}
@@ -460,28 +460,28 @@ export default function GithubActivityTracker() {
 
         {/* Search Input */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ivory/60 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search repo, branch, or PR..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-500"
+            className="w-full bg-burgundy border border-ivory/35 rounded-xl pl-9 pr-3 py-2 text-xs text-ivory placeholder:text-ivory/60 focus:outline-none focus:border-ivory"
           />
         </div>
       </div>
 
       {/* Branch List Container (Branch-Based Organization) */}
       {loading ? (
-        <div className="flex items-center justify-center py-16 text-slate-400 gap-3">
-          <RefreshCw className="w-6 h-6 animate-spin text-purple-400" />
+        <div className="flex items-center justify-center py-16 text-ivory/75 gap-3">
+          <RefreshCw className="w-6 h-6 animate-spin text-ivory" />
           <span>Loading GitHub Activity...</span>
         </div>
       ) : filteredBranches.length === 0 ? (
-        <div className="text-center py-16 bg-slate-900/40 border border-slate-800 rounded-2xl space-y-3">
-          <GitBranch className="w-10 h-10 text-slate-600 mx-auto" />
-          <p className="text-slate-400 text-sm font-medium">No Aaditya branches found matching criteria.</p>
-          <p className="text-slate-500 text-xs">
+        <div className="text-center py-16 bg-ivory/5 border border-ivory/25 rounded-2xl space-y-3">
+          <GitBranch className="w-10 h-10 text-ivory/50 mx-auto" />
+          <p className="text-ivory/75 text-sm font-medium">No Aaditya branches found matching criteria.</p>
+          <p className="text-ivory/60 text-xs">
             Click <strong>Sync GitHub Activity</strong> above to fetch recent branches from GitHub.
           </p>
         </div>
@@ -495,14 +495,14 @@ export default function GithubActivityTracker() {
             return (
               <div
                 key={branch._id || branch.branchName}
-                className="bg-[#0B0F19] border border-slate-800 rounded-2xl overflow-hidden shadow-xl minimal-card-hover hover:border-indigo-500/40 hover:shadow-indigo-950/20"
+                className="bg-burgundy border border-ivory/35 rounded-2xl overflow-hidden shadow-xl minimal-card-hover hover:border-ivory"
               >
                 {/* Branch Card Summary Header */}
-                <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/90">
+                <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-burgundy">
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 flex-wrap">
-                      <span className="font-mono text-sm font-bold text-indigo-300 bg-indigo-950/40 border border-indigo-800/50 px-3 py-1 rounded-lg inline-flex items-center gap-2">
-                        <GitBranch className="w-4 h-4 text-indigo-400" />
+                      <span className="font-mono text-sm font-bold text-ivory bg-ivory/15 border border-ivory/35 px-3 py-1 rounded-lg inline-flex items-center gap-2">
+                        <GitBranch className="w-4 h-4 text-ivory" />
                         {branch.branchName}
                       </span>
 
@@ -513,8 +513,8 @@ export default function GithubActivityTracker() {
 
                       {/* Target Branch info */}
                       {branch.targetBranch && (
-                        <span className="text-xs text-slate-400 bg-slate-950 px-2.5 py-0.5 rounded-full border border-slate-800">
-                          {branch.status === "MERGED" ? "Merged into" : "Target"}: <strong className="text-slate-200">{branch.targetBranch}</strong>
+                        <span className="text-xs text-ivory/75 bg-burgundy px-2.5 py-0.5 rounded-full border border-ivory/30">
+                          {branch.status === "MERGED" ? "Merged into" : "Target"}: <strong className="text-ivory">{branch.targetBranch}</strong>
                         </span>
                       )}
 
@@ -524,7 +524,7 @@ export default function GithubActivityTracker() {
                           href={branch.prUrl || "#"}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 px-2.5 py-0.5 rounded-full hover:underline"
+                          className="inline-flex items-center gap-1 text-xs text-ivory bg-ivory/15 border border-ivory/35 px-2.5 py-0.5 rounded-full hover:underline"
                         >
                           <GitPullRequest className="w-3 h-3" />
                           PR #{branch.prNumber} {branch.prStatus === "OPEN" ? "- Open" : ""}
@@ -536,26 +536,26 @@ export default function GithubActivityTracker() {
                     </div>
 
                     {/* Stats metrics */}
-                    <div className="flex items-center gap-4 text-xs text-slate-400 pt-1 flex-wrap">
-                      <span className="font-semibold text-slate-200">{branch.commitCount} Commits</span>
+                    <div className="flex items-center gap-4 text-xs text-ivory/75 pt-1 flex-wrap">
+                      <span className="font-semibold text-ivory">{branch.commitCount} Commits</span>
                       <span>•</span>
                       <span>{branch.totalFilesChanged} Files Changed</span>
                       <span>•</span>
-                      <span className="text-emerald-400 font-mono">+{branch.totalAdditions.toLocaleString()}</span>
-                      <span className="text-rose-400 font-mono">-{branch.totalDeletions.toLocaleString()}</span>
+                      <span className="text-ivory font-mono">+{branch.totalAdditions.toLocaleString()}</span>
+                      <span className="text-ivory/80 font-mono">-{branch.totalDeletions.toLocaleString()}</span>
                       {(branch.firstCommitDate || branch.createdAt) && (
                         <>
                           <span>•</span>
-                          <span className="text-slate-400">
-                            Created: <strong className="text-slate-300">{formatDDMMYYYY(branch.firstCommitDate || branch.createdAt)}</strong>
+                          <span className="text-ivory/75">
+                            Created: <strong className="text-ivory/85">{formatDDMMYYYY(branch.firstCommitDate || branch.createdAt)}</strong>
                           </span>
                         </>
                       )}
                       {branch.latestCommitDate && (
                         <>
                           <span>•</span>
-                          <span className="text-slate-400">
-                            Latest Commit: <strong className="text-slate-300">{formatDDMMYYYY(branch.latestCommitDate)}</strong>
+                          <span className="text-ivory/75">
+                            Latest Commit: <strong className="text-ivory/85">{formatDDMMYYYY(branch.latestCommitDate)}</strong>
                           </span>
                         </>
                       )}
@@ -565,7 +565,7 @@ export default function GithubActivityTracker() {
                   {/* Toggle Button */}
                   <button
                     onClick={() => toggleBranchExpand(branch.branchName)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-ivory hover:bg-ivory/90 text-burgundy transition shrink-0 cursor-pointer"
                   >
                     <span>{isBranchExpanded ? "Hide Activity" : "View Activity"}</span>
                     {isBranchExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -574,19 +574,19 @@ export default function GithubActivityTracker() {
 
                 {/* Expanded Branch Commit List */}
                 {isBranchExpanded && (
-                  <div className="border-t border-slate-800 bg-slate-950/60 p-5 space-y-4">
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-                      <GitCommit className="w-4 h-4 text-purple-400" />
+                  <div className="border-t border-ivory/25 bg-burgundy p-5 space-y-4">
+                    <h4 className="text-xs font-bold text-ivory/75 uppercase tracking-wider flex items-center gap-2">
+                      <GitCommit className="w-4 h-4 text-ivory" />
                       Commits on {branch.branchName} ({branch.commitCount})
                     </h4>
 
                     {isLoadingBranchCommits ? (
-                      <div className="flex items-center justify-center py-6 text-slate-400 text-xs gap-2">
-                        <RefreshCw className="w-4 h-4 animate-spin text-purple-400" />
+                      <div className="flex items-center justify-center py-6 text-ivory/75 text-xs gap-2">
+                        <RefreshCw className="w-4 h-4 animate-spin text-ivory" />
                         <span>Loading commits for branch...</span>
                       </div>
                     ) : commits.length === 0 ? (
-                      <div className="text-xs text-slate-500 italic py-4">
+                      <div className="text-xs text-ivory/60 italic py-4">
                         No commits authored by configured GitHub identity on this branch.
                       </div>
                     ) : (
@@ -599,43 +599,43 @@ export default function GithubActivityTracker() {
                           return (
                             <div
                               key={commit.sha}
-                              className="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3"
+                              className="bg-ivory/5 border border-ivory/25 rounded-xl overflow-hidden p-4 space-y-3"
                             >
                               {/* Commit Header Row */}
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div className="space-y-1">
                                   <div className="flex items-center gap-2.5 flex-wrap">
-                                    <span className="font-bold text-white text-sm">
+                                    <span className="font-bold text-ivory text-sm">
                                       {commit.message}
                                     </span>
                                     <a
                                       href={commit.htmlUrl || "#"}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="font-mono text-xs text-purple-400 bg-purple-950/50 px-2 py-0.5 rounded border border-purple-800/40 hover:underline inline-flex items-center gap-1"
+                                      className="font-mono text-xs text-ivory bg-ivory/15 px-2 py-0.5 rounded border border-ivory/35 hover:underline inline-flex items-center gap-1"
                                     >
                                       {commit.shortSha}
                                       <ExternalLink className="w-2.5 h-2.5" />
                                     </a>
                                   </div>
 
-                                  <div className="flex items-center gap-3 text-xs text-slate-400 flex-wrap">
-                                    <span>Author: <strong className="text-slate-300">{commit.authorName}</strong></span>
+                                  <div className="flex items-center gap-3 text-xs text-ivory/75 flex-wrap">
+                                    <span>Author: <strong className="text-ivory/85">{commit.authorName}</strong></span>
                                     <span>•</span>
                                     <span>{new Date(commit.commitDate).toLocaleString()}</span>
                                     <span>•</span>
-                                    <span className="text-slate-300">{commit.filesChangedCount} files changed</span>
+                                    <span className="text-ivory/85">{commit.filesChangedCount} files changed</span>
                                     <span>•</span>
-                                    <span className="text-emerald-400 font-mono">+{commit.additions}</span>
-                                    <span className="text-rose-400 font-mono">-{commit.deletions}</span>
+                                    <span className="text-ivory font-mono">+{commit.additions}</span>
+                                    <span className="text-ivory/80 font-mono">-{commit.deletions}</span>
                                   </div>
                                 </div>
 
                                 <button
                                   onClick={() => toggleCommitExpand(commit.sha)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition shrink-0 cursor-pointer self-start sm:self-center"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-ivory/15 hover:bg-ivory text-ivory hover:text-burgundy transition shrink-0 cursor-pointer self-start sm:self-center"
                                 >
-                                  <FileCode className="w-3.5 h-3.5 text-indigo-400" />
+                                  <FileCode className="w-3.5 h-3.5 text-ivory" />
                                   <span>{isCommitExpanded ? "Hide File Diffs" : "View File Diffs"}</span>
                                   {isCommitExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                                 </button>
@@ -643,18 +643,18 @@ export default function GithubActivityTracker() {
 
                               {/* Expanded Commit Files & Diffs */}
                               {isCommitExpanded && (
-                                <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-3">
-                                  <h5 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                                <div className="mt-3 pt-3 border-t border-ivory/20 space-y-3">
+                                  <h5 className="text-xs font-semibold text-ivory/75 uppercase tracking-wider">
                                     Changed Files ({commit.filesChangedCount})
                                   </h5>
 
                                   {isLoadingCommitFiles ? (
-                                    <div className="flex items-center gap-2 py-4 text-xs text-slate-400">
-                                      <RefreshCw className="w-3.5 h-3.5 animate-spin text-purple-400" />
+                                    <div className="flex items-center gap-2 py-4 text-xs text-ivory/75">
+                                      <RefreshCw className="w-3.5 h-3.5 animate-spin text-ivory" />
                                       <span>Loading changed files and diffs...</span>
                                     </div>
                                   ) : files.length === 0 ? (
-                                    <div className="text-xs text-slate-500 italic py-2">
+                                    <div className="text-xs text-ivory/60 italic py-2">
                                       No file detail records available for this commit.
                                     </div>
                                   ) : (
@@ -666,26 +666,26 @@ export default function GithubActivityTracker() {
                                         return (
                                           <div
                                             key={file._id || file.filename}
-                                            className="bg-slate-950 border border-slate-800/70 rounded-lg p-3 space-y-2"
+                                            className="bg-burgundy border border-ivory/25 rounded-lg p-3 space-y-2"
                                           >
                                             <div className="flex items-center justify-between gap-3 text-xs">
                                               <div className="flex items-center gap-2 overflow-hidden">
                                                 {getChangeTypeBadge(file.changeType)}
-                                                <span className="font-mono text-slate-200 truncate" title={file.filename}>
+                                                <span className="font-mono text-ivory truncate" title={file.filename}>
                                                   {file.filename}
                                                 </span>
                                               </div>
 
                                               <div className="flex items-center gap-3 shrink-0">
                                                 <span className="font-mono text-[11px]">
-                                                  <span className="text-emerald-400">+{file.additions}</span>{" "}
-                                                  <span className="text-rose-400">-{file.deletions}</span>
+                                                  <span className="text-ivory">+{file.additions}</span>{" "}
+                                                  <span className="text-ivory/80">-{file.deletions}</span>
                                                 </span>
 
                                                 {file.patch && (
                                                   <button
                                                     onClick={() => toggleFileDiff(commit.sha, file.filename)}
-                                                    className="text-xs text-purple-400 hover:text-purple-300 font-medium underline cursor-pointer"
+                                                    className="text-xs text-ivory hover:text-ivory font-medium underline cursor-pointer"
                                                   >
                                                     {isDiffShown ? "Hide Patch" : "View Patch"}
                                                   </button>
@@ -717,22 +717,22 @@ export default function GithubActivityTracker() {
 
       {/* Pagination Navigation Bar */}
       {filteredBranches.length > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/60 p-4 border border-slate-800 rounded-2xl">
-          <div className="text-xs text-slate-400">
-            Showing <strong className="text-white">{startIndex + 1}</strong> to{" "}
-            <strong className="text-white">{Math.min(endIndex, filteredBranches.length)}</strong> of{" "}
-            <strong className="text-white">{filteredBranches.length}</strong> branches (Page{" "}
-            <strong className="text-purple-300">{validCurrentPage}</strong> of {totalPages})
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-burgundy p-4 border border-ivory/30 rounded-2xl">
+          <div className="text-xs text-ivory/75">
+            Showing <strong className="text-ivory">{startIndex + 1}</strong> to{" "}
+            <strong className="text-ivory">{Math.min(endIndex, filteredBranches.length)}</strong> of{" "}
+            <strong className="text-ivory">{filteredBranches.length}</strong> branches (Page{" "}
+            <strong className="text-ivory">{validCurrentPage}</strong> of {totalPages})
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
             {/* Per Page Selector */}
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 mr-2">
+            <div className="flex items-center gap-1.5 text-xs text-ivory/75 mr-2">
               <span>Show:</span>
               <select
                 value={itemsPerPage}
                 onChange={(e) => setItemsPerPage(Number(e.target.value))}
-                className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-purple-500 cursor-pointer"
+                className="bg-burgundy border border-ivory/35 rounded-lg px-2 py-1 text-xs text-ivory focus:outline-none focus:border-ivory cursor-pointer"
               >
                 <option value={5}>5</option>
                 <option value={10}>10</option>
@@ -745,7 +745,7 @@ export default function GithubActivityTracker() {
             <button
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
               disabled={validCurrentPage === 1}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-burgundy border border-ivory/35 text-ivory/85 hover:text-ivory disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
             >
               Previous
             </button>
@@ -759,13 +759,13 @@ export default function GithubActivityTracker() {
 
                 return (
                   <React.Fragment key={p}>
-                    {showEllipsis && <span className="text-xs text-slate-600 px-1">...</span>}
+                    {showEllipsis && <span className="text-xs text-ivory/50 px-1">...</span>}
                     <button
                       onClick={() => setCurrentPage(p)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                         validCurrentPage === p
-                          ? "bg-indigo-600 text-white font-bold shadow-sm"
-                          : "bg-slate-950 border border-slate-800 text-slate-400 hover:text-white"
+                          ? "bg-ivory text-burgundy font-bold shadow-sm"
+                          : "bg-burgundy border border-ivory/35 text-ivory/75 hover:text-ivory"
                       }`}
                     >
                       {p}
@@ -778,7 +778,7 @@ export default function GithubActivityTracker() {
             <button
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
               disabled={validCurrentPage === totalPages}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-burgundy border border-ivory/35 text-ivory/85 hover:text-ivory disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
             >
               Next
             </button>
@@ -788,16 +788,16 @@ export default function GithubActivityTracker() {
 
       {/* Configuration Modal */}
       {showConfigModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="font-bold text-white text-lg flex items-center gap-2">
-                <Settings className="w-5 h-5 text-purple-400" />
+        <div className="fixed inset-0 z-50 bg-burgundy/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-burgundy border-2 border-ivory/40 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-ivory/25 pb-3">
+              <h3 className="font-bold text-ivory text-lg flex items-center gap-2">
+                <Settings className="w-5 h-5 text-ivory" />
                 Configure Target Repository
               </h3>
               <button
                 onClick={() => setShowConfigModal(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-ivory/75 hover:text-ivory"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -811,7 +811,7 @@ export default function GithubActivityTracker() {
               className="space-y-4 text-xs"
             >
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">
+                <label className="block text-ivory/85 font-semibold mb-1">
                   GitHub Owner / Organization *
                 </label>
                 <input
@@ -820,12 +820,12 @@ export default function GithubActivityTracker() {
                   onChange={(e) => setConfigForm({ ...configForm, owner: e.target.value })}
                   placeholder="e.g. Aaditya522 or organization"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3.5 py-2.5 text-ivory placeholder:text-ivory/50 focus:outline-none focus:border-ivory"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">
+                <label className="block text-ivory/85 font-semibold mb-1">
                   Repository Name *
                 </label>
                 <input
@@ -834,12 +834,12 @@ export default function GithubActivityTracker() {
                   onChange={(e) => setConfigForm({ ...configForm, repo: e.target.value })}
                   placeholder="e.g. kits-staging-new or task8_major"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3.5 py-2.5 text-ivory placeholder:text-ivory/50 focus:outline-none focus:border-ivory"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">
+                <label className="block text-ivory/85 font-semibold mb-1">
                   Developer GitHub Username *
                 </label>
                 <input
@@ -848,12 +848,12 @@ export default function GithubActivityTracker() {
                   onChange={(e) => setConfigForm({ ...configForm, username: e.target.value })}
                   placeholder="e.g. Aaditya522"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3.5 py-2.5 text-ivory placeholder:text-ivory/50 focus:outline-none focus:border-ivory"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">
+                <label className="block text-ivory/85 font-semibold mb-1">
                   Aaditya Branch Prefix Filter *
                 </label>
                 <input
@@ -862,22 +862,22 @@ export default function GithubActivityTracker() {
                   onChange={(e) => setConfigForm({ ...configForm, prefix: e.target.value })}
                   placeholder="e.g. aaditya or main"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-purple-500 font-mono"
+                  className="w-full bg-burgundy border border-ivory/35 rounded-xl px-3.5 py-2.5 text-ivory placeholder:text-ivory/50 focus:outline-none focus:border-ivory font-mono"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-ivory/25">
                 <button
                   type="button"
                   onClick={() => setShowConfigModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-white bg-slate-800"
+                  className="px-4 py-2 rounded-xl text-ivory/75 hover:text-ivory bg-ivory/15 text-ivory hover:bg-ivory/25"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={syncing}
-                  className="px-5 py-2 rounded-xl text-white bg-purple-600 hover:bg-purple-500 font-semibold shadow-md inline-flex items-center gap-2"
+                  className="px-5 py-2 rounded-xl text-burgundy bg-ivory hover:bg-ivory/90 font-bold shadow-md inline-flex items-center gap-2"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncing ? "animate-spin" : ""}`} />
                   <span>{syncing ? "Syncing..." : "Save & Sync Now"}</span>

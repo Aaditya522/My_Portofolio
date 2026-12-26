@@ -82,7 +82,7 @@ export default function CustomCursor() {
 
       points = points.filter((p) => p.life > 0);
 
-      // Draw fluid motion green ribbon trail
+      // Draw fluid Warm Ivory ribbon trail (#FFF0DC)
       if (points.length > 2) {
         ctx.beginPath();
         ctx.moveTo(points[0].x, points[0].y);
@@ -95,24 +95,24 @@ export default function CustomCursor() {
 
         ctx.lineTo(points[points.length - 1].x, points[points.length - 1].y);
 
-        // Fluid Green Shade Gradient (Lime -> Emerald -> Teal)
+        // Warm Ivory Cream Alpha Gradient (strictly #FFF0DC)
         const headPt = points[points.length - 1];
         const tailPt = points[0];
         const gradient = ctx.createLinearGradient(tailPt.x, tailPt.y, headPt.x, headPt.y);
 
-        gradient.addColorStop(0, "rgba(163, 230, 53, 0)"); // Lime 400 transparent
-        gradient.addColorStop(0.3, "rgba(52, 211, 153, 0.4)"); // Emerald 400
-        gradient.addColorStop(0.7, "rgba(16, 185, 129, 0.85)"); // Emerald 500
-        gradient.addColorStop(1, "rgba(5, 150, 105, 0.95)"); // Emerald 600
+        gradient.addColorStop(0, "rgba(255, 240, 220, 0)");
+        gradient.addColorStop(0.35, "rgba(255, 240, 220, 0.16)");
+        gradient.addColorStop(0.75, "rgba(255, 240, 220, 0.38)");
+        gradient.addColorStop(1, "rgba(255, 240, 220, 0.62)");
 
         ctx.strokeStyle = gradient;
-        ctx.lineWidth = isHovered ? 28 : 18;
+        ctx.lineWidth = isHovered ? 22 : 14;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // Green Glow Shadow Effect
-        ctx.shadowColor = "#10b981";
-        ctx.shadowBlur = isHovered ? 35 : 22;
+        // Soft Warm Ivory Glow
+        ctx.shadowColor = "rgba(255, 240, 220, 0.55)";
+        ctx.shadowBlur = isHovered ? 26 : 16;
 
         ctx.stroke();
 
@@ -124,8 +124,8 @@ export default function CustomCursor() {
           const yc = (points[i].y + points[i + 1].y) / 2;
           ctx.quadraticCurveTo(points[i].x, points[i].y, xc, yc);
         }
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
-        ctx.lineWidth = isHovered ? 6 : 4;
+        ctx.strokeStyle = "rgba(255, 240, 220, 0.5)";
+        ctx.lineWidth = isHovered ? 4 : 2.5;
         ctx.shadowBlur = 0;
         ctx.stroke();
       }
@@ -172,18 +172,11 @@ export default function CustomCursor() {
           xmlns="http://www.w3.org/2000/svg"
           className="drop-shadow-md -ml-1 -mt-1"
         >
-          <defs>
-            <linearGradient id="fluidGreenPointerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#a3e635" /> {/* Lime 400 */}
-              <stop offset="50%" stopColor="#10b981" /> {/* Emerald 500 */}
-              <stop offset="100%" stopColor="#047857" /> {/* Emerald 700 */}
-            </linearGradient>
-          </defs>
           <path
             d="M3 3L10.5 21L13.8 13.8L21 10.5L3 3Z"
-            fill="url(#fluidGreenPointerGrad)"
-            stroke="#ffffff"
-            strokeWidth="1.5"
+            fill="#FFF0DC"
+            stroke="#790B13"
+            strokeWidth="1.75"
             strokeLinejoin="round"
           />
         </svg>

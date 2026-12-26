@@ -145,8 +145,8 @@ export default function EditPortfolioModal() {
       title: "New Skill",
       description: "Description of your skill capability and experience.",
       proficiency: 80,
-      bgStyle: "bg-lime-100/60 border-lime-300/80 text-slate-800",
-      iconColor: "text-amber-800 bg-lime-200/80",
+      bgStyle: "bg-burgundy border-ivory/30 text-ivory",
+      iconColor: "text-burgundy bg-ivory",
     };
     setFormData((prev) => ({ ...prev, skills: [...(prev.skills || []), newSkill] }));
     showNotification("New skill card added to list", "success");
@@ -267,37 +267,37 @@ export default function EditPortfolioModal() {
   const previewAvatarSrc = previewError ? "/profile-avatar.png" : getAvatarSrc(formData.avatarUrl);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md overflow-y-auto">
-      <div className="bg-emerald-50 border-2 border-emerald-200/90 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/80 backdrop-blur-md overflow-y-auto">
+      <div className="bg-ivory border-2 border-burgundy w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh] text-burgundy">
         {/* Modal Header */}
-        <div className="p-5 bg-gradient-to-r from-emerald-100 via-teal-100/70 to-emerald-50 border-b border-emerald-200 flex items-center justify-between">
+        <div className="p-5 bg-burgundy text-ivory border-b border-burgundy flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
+            <div className="p-2 rounded-xl bg-ivory text-burgundy shadow-md">
               <User className="w-5 h-5 font-bold" />
             </div>
             <div>
-              <h3 className="text-lg font-black text-emerald-950 tracking-tight">Edit Portfolio Information</h3>
-              <p className="text-xs text-emerald-700/90 font-semibold">Values are synced dynamically with MongoDB database</p>
+              <h3 className="font-display text-lg font-bold tracking-tight">Edit Portfolio Information</h3>
+              <p className="text-xs text-ivory/80 font-medium">Values are synced dynamically with MongoDB database</p>
             </div>
           </div>
 
           <button
             onClick={closeEditModal}
-            className="p-2 rounded-xl bg-white/80 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-950 transition shadow-xs cursor-pointer"
+            className="p-2 rounded-xl bg-ivory/15 border border-ivory/30 hover:bg-ivory text-ivory hover:text-burgundy transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Tabs Navigation */}
-        <div className="flex border-b border-emerald-200 bg-emerald-100/60 px-4 pt-3 overflow-x-auto shrink-0">
+        <div className="flex border-b border-burgundy/20 bg-burgundy/10 px-4 pt-3 overflow-x-auto shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab("general")}
             className={`pb-3 px-4 text-xs font-extrabold transition border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
               activeTab === "general"
-                ? "border-emerald-600 text-emerald-800 bg-white shadow-xs rounded-t-xl border-t border-x border-emerald-200"
-                : "border-transparent text-emerald-700/70 hover:text-emerald-950"
+                ? "border-burgundy text-burgundy bg-ivory rounded-t-xl border-t border-x border-burgundy/25"
+                : "border-transparent text-burgundy/70 hover:text-burgundy"
             }`}
           >
             <User className="w-4 h-4" />
@@ -309,8 +309,8 @@ export default function EditPortfolioModal() {
             onClick={() => setActiveTab("socials")}
             className={`pb-3 px-4 text-xs font-extrabold transition border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
               activeTab === "socials"
-                ? "border-emerald-600 text-emerald-800 bg-white shadow-xs rounded-t-xl border-t border-x border-emerald-200"
-                : "border-transparent text-emerald-700/70 hover:text-emerald-950"
+                ? "border-burgundy text-burgundy bg-ivory rounded-t-xl border-t border-x border-burgundy/25"
+                : "border-transparent text-burgundy/70 hover:text-burgundy"
             }`}
           >
             <Share2 className="w-4 h-4" />
@@ -322,8 +322,8 @@ export default function EditPortfolioModal() {
             onClick={() => setActiveTab("roles")}
             className={`pb-3 px-4 text-xs font-extrabold transition border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
               activeTab === "roles"
-                ? "border-emerald-600 text-emerald-800 bg-white shadow-xs rounded-t-xl border-t border-x border-emerald-200"
-                : "border-transparent text-emerald-700/70 hover:text-emerald-950"
+                ? "border-burgundy text-burgundy bg-ivory rounded-t-xl border-t border-x border-burgundy/25"
+                : "border-transparent text-burgundy/70 hover:text-burgundy"
             }`}
           >
             <Heading className="w-4 h-4" />
@@ -335,8 +335,8 @@ export default function EditPortfolioModal() {
             onClick={() => setActiveTab("skills")}
             className={`pb-3 px-4 text-xs font-extrabold transition border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
               activeTab === "skills"
-                ? "border-emerald-600 text-emerald-800 bg-white shadow-xs rounded-t-xl border-t border-x border-emerald-200"
-                : "border-transparent text-emerald-700/70 hover:text-emerald-950"
+                ? "border-burgundy text-burgundy bg-ivory rounded-t-xl border-t border-x border-burgundy/25"
+                : "border-transparent text-burgundy/70 hover:text-burgundy"
             }`}
           >
             <List className="w-4 h-4" />
@@ -345,13 +345,13 @@ export default function EditPortfolioModal() {
         </div>
 
         {/* Modal Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6 bg-emerald-50/70">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6 bg-ivory">
           {saveStatus && (
             <div
               className={`p-3.5 rounded-xl text-xs font-bold flex items-center gap-2 ${
                 saveStatus.type === "success"
-                  ? "bg-emerald-100 border border-emerald-300 text-emerald-900"
-                  : "bg-red-100 border border-red-300 text-red-900"
+                  ? "bg-burgundy text-ivory border border-burgundy"
+                  : "bg-ivory text-burgundy border-2 border-dashed border-burgundy"
               }`}
             >
               <CheckCircle className="w-4 h-4 shrink-0" />
@@ -363,32 +363,32 @@ export default function EditPortfolioModal() {
           {activeTab === "general" && (
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5">Full Name</label>
+                <label className="block text-xs font-bold text-burgundy mb-1.5">Full Name</label>
                 <input
                   type="text"
                   value={formData.fullName || ""}
                   onChange={(e) => handleChange("fullName", e.target.value)}
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-semibold shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-semibold"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5">
+                <label className="block text-xs font-bold text-burgundy mb-1.5">
                   Tagline / Working Badge Text
                 </label>
                 <input
                   type="text"
                   value={formData.tagline || ""}
                   onChange={(e) => handleChange("tagline", e.target.value)}
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                  <KeyRound className="w-3.5 h-3.5 text-emerald-700" />
+                <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                  <KeyRound className="w-3.5 h-3.5" />
                   <span>Confidential Authorization PIN</span>
                 </label>
                 <input
@@ -396,34 +396,34 @@ export default function EditPortfolioModal() {
                   value={formData.pin || "ty]:LO1c"}
                   onChange={(e) => handleChange("pin", e.target.value)}
                   placeholder="Enter confidential PIN"
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-mono shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono"
                   required
                 />
-                <p className="text-[11px] text-emerald-700/80 mt-1 font-medium">
+                <p className="text-[11px] text-burgundy/70 mt-1 font-medium">
                   Required by backend middleware (`verifyPortfolioPinMiddleware`) to authorize saving changes.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5">
+                <label className="block text-xs font-bold text-burgundy mb-1.5">
                   Hero Title Prefix (e.g. "Crafting Software As A")
                 </label>
                 <input
                   type="text"
                   value={formData.heading || ""}
                   onChange={(e) => handleChange("heading", e.target.value)}
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Image className="w-3.5 h-3.5 text-emerald-700" />
+                    <Image className="w-3.5 h-3.5" />
                     <span>Profile Picture (Avatar Image)</span>
                   </span>
-                  <span className="text-[11px] text-emerald-800 font-bold bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-md">System File Upload Enabled</span>
+                  <span className="text-[11px] text-ivory font-bold bg-burgundy px-2 py-0.5 rounded-md">System File Upload Enabled</span>
                 </label>
 
                 {/* Hidden Native File Input */}
@@ -437,7 +437,7 @@ export default function EditPortfolioModal() {
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mt-1">
                   {/* Live Avatar Preview */}
-                  <div className="w-14 h-14 rounded-xl border-2 border-emerald-300 bg-emerald-100/50 overflow-hidden shrink-0 flex items-center justify-center relative group shadow-sm">
+                  <div className="w-14 h-14 rounded-xl border-2 border-burgundy bg-burgundy/10 overflow-hidden shrink-0 flex items-center justify-center relative group">
                     {previewAvatarSrc ? (
                       <img
                         src={previewAvatarSrc}
@@ -446,7 +446,7 @@ export default function EditPortfolioModal() {
                         onError={() => setPreviewError(true)}
                       />
                     ) : (
-                      <User className="w-6 h-6 text-emerald-700" />
+                      <User className="w-6 h-6 text-burgundy" />
                     )}
                   </div>
 
@@ -457,21 +457,21 @@ export default function EditPortfolioModal() {
                         type="button"
                         disabled={uploadingAvatar}
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/20 shrink-0 active:scale-95 cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-burgundy hover:bg-burgundy/90 disabled:opacity-50 text-ivory text-xs font-extrabold transition flex items-center gap-1.5 shadow-md shrink-0 active:scale-95 cursor-pointer"
                       >
                         {uploadingAvatar ? (
                           <>
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
+                            <Loader2 className="w-3.5 h-3.5 animate-spin text-ivory" />
                             <span>Uploading via Multer...</span>
                           </>
                         ) : (
                           <>
-                            <Upload className="w-3.5 h-3.5 text-white" />
+                            <Upload className="w-3.5 h-3.5 text-ivory" />
                             <span>Upload from System</span>
                           </>
                         )}
                       </button>
-                      <span className="text-xs text-emerald-800/80 font-medium">or paste image URL</span>
+                      <span className="text-xs text-burgundy/75 font-medium">or paste image URL</span>
                     </div>
 
                     <input
@@ -479,33 +479,33 @@ export default function EditPortfolioModal() {
                       value={formData.avatarUrl || ""}
                       onChange={(e) => handleChange("avatarUrl", e.target.value)}
                       placeholder="Paste image URL or click Upload above"
-                      className="w-full bg-white border border-emerald-200 rounded-xl px-3.5 py-2 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-mono text-xs shadow-sm"
+                      className="w-full bg-ivory border border-burgundy/35 rounded-xl px-3.5 py-2 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5">Bio / Intro Text</label>
+                <label className="block text-xs font-bold text-burgundy mb-1.5">Bio / Intro Text</label>
                 <textarea
                   rows={4}
                   value={formData.bio || ""}
                   onChange={(e) => handleChange("bio", e.target.value)}
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-emerald-700" />
+                <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5" />
                   <span>Contact Email</span>
                 </label>
                 <input
                   type="email"
                   value={formData.email || ""}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition"
                   required
                 />
               </div>
@@ -516,12 +516,12 @@ export default function EditPortfolioModal() {
           {activeTab === "socials" && (
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-amber-600" />
+                    <FileText className="w-3.5 h-3.5" />
                     <span>Resume / CV Document</span>
                   </span>
-                  <span className="text-[11px] text-emerald-800 font-bold bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] text-ivory font-bold bg-burgundy px-2 py-0.5 rounded-md">
                     System File Upload Enabled
                   </span>
                 </label>
@@ -541,22 +541,22 @@ export default function EditPortfolioModal() {
                       type="button"
                       disabled={uploadingResume}
                       onClick={() => resumeFileInputRef.current?.click()}
-                      className="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-extrabold transition flex items-center justify-center gap-2 shadow-md shadow-amber-600/20 shrink-0 active:scale-95 cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy/90 disabled:opacity-50 text-ivory text-xs font-extrabold transition flex items-center justify-center gap-2 shadow-md shrink-0 active:scale-95 cursor-pointer"
                     >
                       {uploadingResume ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin text-white" />
+                          <Loader2 className="w-4 h-4 animate-spin text-ivory" />
                           <span>Uploading Resume...</span>
                         </>
                       ) : (
                         <>
-                          <Upload className="w-4 h-4 text-white" />
+                          <Upload className="w-4 h-4 text-ivory" />
                           <span>Upload Resume File from System</span>
                         </>
                       )}
                     </button>
 
-                    <span className="text-xs text-emerald-800/80 font-medium text-center sm:text-left">
+                    <span className="text-xs text-burgundy/75 font-medium text-center sm:text-left">
                       or paste URL below:
                     </span>
                   </div>
@@ -566,14 +566,14 @@ export default function EditPortfolioModal() {
                     value={formData.resumeUrl || ""}
                     onChange={(e) => handleChange("resumeUrl", e.target.value)}
                     placeholder="e.g. /uploads/resume-1785.pdf or https://drive.google.com/..."
-                    className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-mono text-xs shadow-sm"
+                    className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                  <Github className="w-3.5 h-3.5 text-emerald-700" />
+                <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                  <Github className="w-3.5 h-3.5" />
                   <span>GitHub Profile Link</span>
                 </label>
                 <input
@@ -581,13 +581,13 @@ export default function EditPortfolioModal() {
                   value={formData.githubUrl || ""}
                   onChange={(e) => handleChange("githubUrl", e.target.value)}
                   placeholder="https://github.com/your-username"
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-mono text-xs shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                  <Linkedin className="w-3.5 h-3.5 text-teal-700" />
+                <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                  <Linkedin className="w-3.5 h-3.5" />
                   <span>LinkedIn Profile Link</span>
                 </label>
                 <input
@@ -595,7 +595,7 @@ export default function EditPortfolioModal() {
                   value={formData.linkedinUrl || ""}
                   onChange={(e) => handleChange("linkedinUrl", e.target.value)}
                   placeholder="https://linkedin.com/in/your-profile"
-                  className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-mono text-xs shadow-sm"
+                  className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs"
                 />
               </div>
             </div>
@@ -605,13 +605,13 @@ export default function EditPortfolioModal() {
           {activeTab === "roles" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-emerald-950">Typewriter Animated Roles</label>
+                <label className="text-xs font-bold text-burgundy">Typewriter Animated Roles</label>
                 <button
                   type="button"
                   onClick={handleAddRole}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-burgundy hover:bg-burgundy/90 text-ivory text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5 text-white" />
+                  <Plus className="w-3.5 h-3.5 text-ivory" />
                   <span>Add Role</span>
                 </button>
               </div>
@@ -623,12 +623,12 @@ export default function EditPortfolioModal() {
                       type="text"
                       value={role}
                       onChange={(e) => handleRoleChange(idx, e.target.value)}
-                      className="flex-1 bg-white border border-emerald-200 rounded-xl px-4 py-2 text-sm text-emerald-950 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-semibold shadow-sm"
+                      className="flex-1 bg-ivory border border-burgundy/35 rounded-xl px-4 py-2 text-sm text-burgundy focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-semibold"
                     />
                     <button
                       type="button"
                       onClick={() => handleRemoveRole(idx)}
-                      className="p-2 rounded-xl bg-white border border-emerald-200 hover:bg-red-50 text-emerald-700 hover:text-red-600 transition shadow-xs cursor-pointer"
+                      className="p-2 rounded-xl bg-ivory border border-burgundy/35 hover:bg-burgundy hover:text-ivory text-burgundy transition cursor-pointer"
                       title="Remove Role"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -643,36 +643,36 @@ export default function EditPortfolioModal() {
           {activeTab === "skills" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-emerald-950">Portfolio Skills List & Mastery</label>
+                <label className="text-xs font-bold text-burgundy">Portfolio Skills List & Mastery</label>
                 <button
                   type="button"
                   onClick={handleAddSkill}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-burgundy hover:bg-burgundy/90 text-ivory text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5 text-white" />
+                  <Plus className="w-3.5 h-3.5 text-ivory" />
                   <span>Add New Skill</span>
                 </button>
               </div>
 
               <div className="space-y-4 max-h-[450px] overflow-y-auto pr-1">
                 {formData.skills?.map((skill, idx) => (
-                  <div key={skill.id || idx} className="p-4 rounded-xl bg-white border border-emerald-200 space-y-3 shadow-xs">
+                  <div key={skill.id || idx} className="p-4 rounded-xl bg-burgundy/5 border border-burgundy/25 space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       {/* Skill Title */}
                       <div className="flex-1">
-                        <label className="block text-[11px] font-bold text-emerald-800 mb-1">Skill Title</label>
+                        <label className="block text-[11px] font-bold text-burgundy mb-1">Skill Title</label>
                         <input
                           type="text"
                           value={skill.title || ""}
                           onChange={(e) => handleSkillChange(idx, "title", e.target.value)}
-                          className="w-full bg-emerald-50/50 border border-emerald-200 rounded-lg px-3 py-1.5 text-xs text-emerald-950 focus:border-emerald-600 focus:outline-none font-bold"
+                          className="w-full bg-ivory border border-burgundy/30 rounded-lg px-3 py-1.5 text-xs text-burgundy focus:border-burgundy focus:outline-none font-bold"
                         />
                       </div>
 
                       {/* Proficiency Percentage Input */}
                       <div className="w-28 sm:w-36">
-                        <label className="block text-[11px] font-bold text-emerald-800 mb-1 flex items-center gap-1">
-                          <Percent className="w-3 h-3 text-emerald-600" />
+                        <label className="block text-[11px] font-bold text-burgundy mb-1 flex items-center gap-1">
+                          <Percent className="w-3 h-3" />
                           <span>Proficiency</span>
                         </label>
                         <div className="relative flex items-center">
@@ -685,26 +685,26 @@ export default function EditPortfolioModal() {
                             onChange={(e) => {
                               handleSkillChange(idx, "proficiency", e.target.value);
                             }}
-                            className={`w-full bg-emerald-50/50 border rounded-lg pl-3 pr-7 py-1.5 text-xs text-emerald-950 focus:outline-none font-extrabold text-center ${
+                            className={`w-full bg-ivory border rounded-lg pl-3 pr-7 py-1.5 text-xs text-burgundy focus:outline-none font-extrabold text-center ${
                               skill.proficiency !== "" &&
                               skill.proficiency !== undefined &&
                               (isNaN(Number(skill.proficiency)) ||
                                 Number(skill.proficiency) < 0 ||
                                 Number(skill.proficiency) > 100 ||
                                 !Number.isInteger(Number(skill.proficiency)))
-                                ? "border-red-500 bg-red-50/50 text-red-900 focus:border-red-600"
-                                : "border-emerald-200 focus:border-emerald-600"
+                                ? "border-2 border-dashed border-burgundy focus:border-burgundy"
+                                : "border-burgundy/30 focus:border-burgundy"
                             }`}
                             placeholder="0 - 100"
                           />
-                          <span className="absolute right-2.5 text-xs font-black text-emerald-700 pointer-events-none">%</span>
+                          <span className="absolute right-2.5 text-xs font-black text-burgundy pointer-events-none">%</span>
                         </div>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(idx)}
-                        className="p-2 rounded-lg bg-emerald-50/50 border border-emerald-200 hover:bg-red-50 text-emerald-700 hover:text-red-600 transition mt-5 cursor-pointer"
+                        className="p-2 rounded-lg bg-ivory border border-burgundy/30 hover:bg-burgundy hover:text-ivory text-burgundy transition mt-5 cursor-pointer"
                         title="Delete Skill"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -712,12 +712,12 @@ export default function EditPortfolioModal() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-emerald-800 mb-1">Skill Description</label>
+                      <label className="block text-[11px] font-bold text-burgundy mb-1">Skill Description</label>
                       <textarea
                         rows={2}
                         value={skill.description || ""}
                         onChange={(e) => handleSkillChange(idx, "description", e.target.value)}
-                        className="w-full bg-emerald-50/50 border border-emerald-200 rounded-lg px-3 py-1.5 text-xs text-emerald-900 focus:border-emerald-600 focus:outline-none"
+                        className="w-full bg-ivory border border-burgundy/30 rounded-lg px-3 py-1.5 text-xs text-burgundy focus:border-burgundy focus:outline-none"
                       />
                     </div>
                   </div>
@@ -727,20 +727,20 @@ export default function EditPortfolioModal() {
           )}
 
           {/* Modal Footer Actions */}
-          <div className="pt-4 border-t border-emerald-200 flex items-center justify-end gap-3 shrink-0 bg-emerald-100/50 -mx-6 -mb-6 p-4">
+          <div className="pt-4 border-t border-burgundy/20 flex items-center justify-end gap-3 shrink-0 bg-burgundy/10 -mx-6 -mb-6 p-4">
             <button
               type="button"
               onClick={closeEditModal}
-              className="px-4 py-2.5 rounded-xl bg-white border border-emerald-200 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition shadow-sm cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-ivory border border-burgundy/35 hover:bg-burgundy/10 text-burgundy text-xs font-bold transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition shadow-lg shadow-emerald-600/25 flex items-center gap-2 active:scale-95 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy/90 text-ivory text-xs font-black transition shadow-lg flex items-center gap-2 active:scale-95 cursor-pointer"
             >
-              <Save className="w-4 h-4 text-white" />
+              <Save className="w-4 h-4 text-ivory" />
               <span>{saving ? "Saving to DB..." : "Save Changes to DB"}</span>
             </button>
           </div>

@@ -16,7 +16,7 @@ export default function AddProjectModal() {
   });
 
   const [submitting, setSubmitting] = useState(false);
-  const [statusMsg, setStatusMsg] = useState(null); // { type: 'success' | 'error', text: string }
+  const [statusMsg, setStatusMsg] = useState(null);
 
   const isEditMode = Boolean(editingProject);
 
@@ -103,22 +103,22 @@ export default function AddProjectModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md overflow-y-auto">
-      <div className="bg-emerald-50 border-2 border-emerald-200/90 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/80 backdrop-blur-md overflow-y-auto">
+      <div className="bg-ivory border-2 border-burgundy w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200 text-burgundy">
         {/* Header */}
-        <div className="p-5 bg-gradient-to-r from-emerald-100 via-teal-100/70 to-emerald-50 border-b border-emerald-200 flex items-center justify-between">
+        <div className="p-5 bg-burgundy text-ivory border-b border-burgundy flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
+            <div className="p-2.5 rounded-xl bg-ivory text-burgundy shadow-md">
               {isEditMode ? <Pencil className="w-6 h-6" /> : <FolderPlus className="w-6 h-6" />}
             </div>
             <div>
-              <h3 className="text-lg font-black text-emerald-950 tracking-tight flex items-center gap-2">
+              <h3 className="font-display text-lg font-bold tracking-tight flex items-center gap-2">
                 <span>{isEditMode ? "Edit Project Details" : "Add New Project"}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-800 border border-emerald-300">
+                <span className="font-sans text-[10px] font-bold px-2 py-0.5 rounded-full bg-ivory/15 text-ivory border border-ivory/35">
                   PIN Authorized
                 </span>
               </h3>
-              <p className="text-xs text-emerald-700/90 font-semibold">
+              <p className="text-xs text-ivory/80 font-medium">
                 {isEditMode
                   ? "Update existing project information in your portfolio database"
                   : "Publish a new project into your portfolio showcase"}
@@ -129,7 +129,7 @@ export default function AddProjectModal() {
           <button
             type="button"
             onClick={closeAddProjectModal}
-            className="p-2 rounded-xl bg-white/80 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-950 transition shadow-xs"
+            className="p-2 rounded-xl bg-ivory/15 border border-ivory/30 hover:bg-ivory text-ivory hover:text-burgundy transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -140,8 +140,8 @@ export default function AddProjectModal() {
           <div
             className={`mx-6 mt-4 p-3.5 rounded-xl text-xs font-bold flex items-center gap-2 ${
               statusMsg.type === "success"
-                ? "bg-emerald-100 border border-emerald-300 text-emerald-900"
-                : "bg-red-100 border border-red-300 text-red-900"
+                ? "bg-burgundy text-ivory border border-burgundy"
+                : "bg-ivory text-burgundy border-2 border-dashed border-burgundy"
             }`}
           >
             {statusMsg.type === "success" ? (
@@ -154,12 +154,12 @@ export default function AddProjectModal() {
         )}
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5 bg-emerald-50/50">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5 bg-ivory">
           {/* Title & Category */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                <Code2 className="w-3.5 h-3.5 text-emerald-700" />
+              <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                <Code2 className="w-3.5 h-3.5" />
                 <span>Project Title *</span>
               </label>
               <input
@@ -167,14 +167,14 @@ export default function AddProjectModal() {
                 value={formData.title}
                 onChange={(e) => handleChange("title", e.target.value)}
                 placeholder="e.g. Real-Time Analytics Dashboard"
-                className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-semibold shadow-sm"
+                className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-semibold"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-emerald-700" />
+              <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5" />
                 <span>Category / Tag *</span>
               </label>
               <input
@@ -182,7 +182,7 @@ export default function AddProjectModal() {
                 value={formData.category}
                 onChange={(e) => handleChange("category", e.target.value)}
                 placeholder="e.g. Full Stack SaaS Platform, Fintech, AI Tool"
-                className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition font-semibold shadow-sm"
+                className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-semibold"
                 required
               />
             </div>
@@ -190,52 +190,52 @@ export default function AddProjectModal() {
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-bold text-emerald-950 mb-1.5">Project Overview / Description *</label>
+            <label className="block text-xs font-bold text-burgundy mb-1.5">Project Overview / Description *</label>
             <textarea
               rows={3}
               value={formData.description}
               onChange={(e) => handleChange("description", e.target.value)}
               placeholder="Briefly describe what this application does, its core value proposition, and key capabilities..."
-              className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm leading-relaxed"
+              className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-sm text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition leading-relaxed"
               required
             />
           </div>
 
           {/* Key Features */}
           <div>
-            <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center justify-between">
               <span>Key Features (One feature per line)</span>
-              <span className="text-[11px] text-emerald-700/80 font-medium">Bullet points on project card</span>
+              <span className="text-[11px] text-burgundy/70 font-medium">Bullet points on project card</span>
             </label>
             <textarea
               rows={3}
               value={formData.featuresText}
               onChange={(e) => handleChange("featuresText", e.target.value)}
               placeholder={"Secure JWT authentication & REST APIs\nInteractive Chart.js analytics dashboard\nTask workflow & GitHub branch synchronization"}
-              className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm font-mono text-xs leading-relaxed"
+              className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs leading-relaxed"
             />
           </div>
 
           {/* Tech Stack */}
           <div>
-            <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center justify-between">
               <span>Tech Stack Badges (Comma-separated)</span>
-              <span className="text-[11px] text-emerald-700/80 font-medium">Rendered as technology pills</span>
+              <span className="text-[11px] text-burgundy/70 font-medium">Rendered as technology pills</span>
             </label>
             <input
               type="text"
               value={formData.techStackText}
               onChange={(e) => handleChange("techStackText", e.target.value)}
               placeholder="React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Chart.js"
-              className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm font-mono text-xs"
+              className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs"
             />
           </div>
 
           {/* URLs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                <ExternalLink className="w-3.5 h-3.5 text-emerald-700" />
+              <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                <ExternalLink className="w-3.5 h-3.5" />
                 <span>Try Workspace / Demo URL</span>
               </label>
               <input
@@ -243,13 +243,13 @@ export default function AddProjectModal() {
                 value={formData.demoUrl}
                 onChange={(e) => handleChange("demoUrl", e.target.value)}
                 placeholder="/login or https://..."
-                className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm font-mono text-xs"
+                className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-emerald-950 mb-1.5 flex items-center gap-1.5">
-                <Github className="w-3.5 h-3.5 text-emerald-700" />
+              <label className="block text-xs font-bold text-burgundy mb-1.5 flex items-center gap-1.5">
+                <Github className="w-3.5 h-3.5" />
                 <span>GitHub Repository URL</span>
               </label>
               <input
@@ -257,17 +257,17 @@ export default function AddProjectModal() {
                 value={formData.githubUrl}
                 onChange={(e) => handleChange("githubUrl", e.target.value)}
                 placeholder="https://github.com/..."
-                className="w-full bg-white border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-950 placeholder:text-emerald-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-sm font-mono text-xs"
+                className="w-full bg-ivory border border-burgundy/35 rounded-xl px-4 py-2.5 text-burgundy placeholder:text-burgundy/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 focus:outline-none transition font-mono text-xs"
               />
             </div>
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-emerald-200 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-burgundy/20 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={closeAddProjectModal}
-              className="px-5 py-2.5 rounded-xl font-bold text-xs text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition shadow-xs"
+              className="px-5 py-2.5 rounded-xl font-bold text-xs text-burgundy bg-ivory border border-burgundy/40 hover:bg-burgundy/10 transition cursor-pointer"
             >
               Cancel
             </button>
@@ -275,7 +275,7 @@ export default function AddProjectModal() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 shadow-md shadow-emerald-600/20 transition active:scale-95"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs text-ivory bg-burgundy hover:bg-burgundy/90 disabled:opacity-50 shadow-md transition active:scale-95 cursor-pointer"
             >
               {submitting ? (
                 <>

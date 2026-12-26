@@ -29,7 +29,7 @@ export default function HeroSection() {
     let typingSpeed = isDeleting ? 40 : 80;
 
     if (!isDeleting && displayText === currentFullRole) {
-      typingSpeed = 2200; // Pause at end of sentence
+      typingSpeed = 2200;
     } else if (isDeleting && displayText === "") {
       setIsDeleting(false);
       setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
@@ -72,10 +72,8 @@ export default function HeroSection() {
 
   const handleImgError = () => {
     if (imgSrc !== "/profile-avatar.png") {
-      // Primary fallback: bundled public avatar in frontend
       setImgSrc("/profile-avatar.png");
     } else {
-      // Secondary fallback: initials avatar
       setImgFailed(true);
     }
   };
@@ -85,41 +83,41 @@ export default function HeroSection() {
       {/* Scoped Fluid Glow Animation */}
       <SectionFluidGlow containerRef={heroRef} />
 
-      {/* Atmospheric Ambient Glowing Orbs */}
+      {/* Subtle Warm Ivory Ambient Aura */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-violet-600/20 via-fuchsia-600/15 to-cyan-500/20 rounded-full blur-[150px] opacity-90 animate-pulse" />
-        <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-fuchsia-600/15 rounded-full blur-[130px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] bg-ivory/[0.06] rounded-full blur-[160px]" />
+        <div className="absolute bottom-10 right-10 w-[460px] h-[460px] bg-ivory/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="w-full px-4 sm:px-6 lg:px-10 relative z-10 text-center max-w-6xl mx-auto">
         {/* Active Working Status Badge */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-xs font-bold text-cyan-300 mb-8 shadow-xl shadow-cyan-950/50 backdrop-blur-xl">
+        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ivory/10 border border-ivory/35 text-xs font-semibold tracking-wide text-ivory mb-8 backdrop-blur-md">
           <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ivory opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ivory"></span>
           </span>
           <span>{profile?.tagline || "Software Engineering Intern & Full Stack Developer"}</span>
         </div>
 
-        {/* Main 3D Hero Heading with Indigo, Cyan & Emerald Gradient */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-8">
+        {/* Editorial Hero Heading */}
+        <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-ivory tracking-tight leading-[1.12] mb-8">
           {profile?.heading || "Crafting Software As A"} <br />
-          <span className="bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent drop-shadow-md">
+          <span className="italic font-semibold underline decoration-ivory/35 decoration-2 underline-offset-8">
             {displayText}
           </span>
-          <span className="animate-pulse text-cyan-400 font-normal ml-1">|</span>
+          <span className="animate-pulse text-ivory font-light ml-1">|</span>
         </h1>
 
-        {/* Central 3D Interactive Profile & Bio Card */}
+        {/* Central 3D Interactive Profile & Bio Card (Inverted Warm Ivory Statement Card) */}
         <div className="max-w-4xl mx-auto mb-14">
-          <ThreeDCard maxTilt={12} scaleOnHover={1.02} glareOpacity={0.2} className="w-full">
-            <div className="p-7 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800/90 shadow-2xl backdrop-blur-2xl flex flex-col sm:flex-row items-center gap-7 text-left overflow-hidden preserve-3d">
-              {/* Glowing Aura overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-cyan-500/10 pointer-events-none" />
+          <ThreeDCard maxTilt={10} scaleOnHover={1.02} glareOpacity={0.18} className="w-full">
+            <div className="p-7 sm:p-9 rounded-3xl bg-ivory text-burgundy border border-ivory shadow-2xl flex flex-col sm:flex-row items-center gap-7 text-left overflow-hidden preserve-3d">
+              {/* Hairline inner framing line */}
+              <div className="absolute inset-2 rounded-[20px] border border-burgundy/15 pointer-events-none" />
 
               {/* Profile Avatar Container (Pops translateZ 40px) */}
               <div className="relative shrink-0 group preserve-3d translate-z-40">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-cyan-500/80 shadow-xl shadow-cyan-950 bg-slate-950 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-burgundy shadow-lg bg-burgundy flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                   {!imgFailed ? (
                     <img
                       src={imgSrc}
@@ -128,7 +126,7 @@ export default function HeroSection() {
                       onError={handleImgError}
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-cyan-300 font-black text-3xl bg-gradient-to-tr from-cyan-950 to-slate-900">
+                    <div className="w-full h-full flex items-center justify-center text-ivory font-display font-bold text-3xl bg-burgundy">
                       {profile?.fullName ? profile.fullName.split(" ").map((n) => n[0]).join("") : "AB"}
                     </div>
                   )}
@@ -137,10 +135,11 @@ export default function HeroSection() {
 
               {/* Bio Details (Pops translateZ 20px) */}
               <div className="flex-1 text-center sm:text-left preserve-3d translate-z-20">
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2 tracking-tight">
-                  Hi, I'm <span className="text-cyan-400 underline decoration-cyan-500/40 decoration-2 underline-offset-4">{profile?.fullName || "Aaditya Bansal"}</span>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-burgundy mb-2 tracking-tight">
+                  Hi, I'm <span className="italic underline decoration-burgundy/35 decoration-2 underline-offset-4">{profile?.fullName || "Aaditya Bansal"}</span>
                 </h3>
-                <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+                <div className="w-12 h-[1.5px] bg-burgundy/40 mb-3 mx-auto sm:mx-0" />
+                <p className="text-base sm:text-lg text-burgundy/85 font-normal leading-relaxed">
                   {profile?.bio || "4th Year B.Tech CSE Student passionate about building scalable web apps, MERN stack solutions, and AI-powered developer workflows."}
                 </p>
               </div>
@@ -149,14 +148,14 @@ export default function HeroSection() {
         </div>
 
         {/* Action Magnetic CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-16">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-16">
           <a
             href={profile?.resumeUrl || "#"}
             target={profile?.resumeUrl?.startsWith("http") ? "_blank" : "_self"}
             rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-3 w-60 py-4 rounded-2xl font-semibold text-sm text-slate-200 bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-fuchsia-500/40 shadow-lg backdrop-blur-xl transition-all duration-300 hover:scale-[1.04] active:scale-95"
+            className="group inline-flex items-center justify-center gap-3 w-60 py-4 rounded-2xl font-bold text-sm text-burgundy bg-ivory hover:bg-ivory/90 border border-ivory shadow-lg transition-all duration-300 hover:scale-[1.03] active:scale-95"
           >
-            <FileText className="w-4 h-4 text-fuchsia-400 group-hover:rotate-12 transition-transform" />
+            <FileText className="w-4 h-4 text-burgundy group-hover:rotate-12 transition-transform" />
             <span>Download Resume</span>
           </a>
 
@@ -164,62 +163,62 @@ export default function HeroSection() {
             href={profile?.githubUrl || "https://github.com"}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 w-60 py-4 rounded-2xl font-semibold text-sm text-slate-200 bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-violet-500/40 shadow-lg backdrop-blur-xl transition-all duration-300 hover:scale-[1.04] active:scale-95"
+            className="inline-flex items-center justify-center gap-3 w-60 py-4 rounded-2xl font-semibold text-sm text-ivory bg-burgundy/90 hover:bg-ivory/10 border border-ivory/40 hover:border-ivory shadow-lg backdrop-blur-xl transition-all duration-300 hover:scale-[1.03] active:scale-95"
           >
-            <Github className="w-4 h-4 text-violet-400" />
+            <Github className="w-4 h-4 text-ivory" />
             <span>GitHub Profile</span>
-            <ArrowUpRight className="w-4 h-4 text-slate-400" />
+            <ArrowUpRight className="w-4 h-4 text-ivory/75" />
           </a>
 
           <a
             href={profile?.linkedinUrl || "https://linkedin.com"}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 w-60 py-4 rounded-2xl font-semibold text-sm text-slate-200 bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/40 shadow-lg backdrop-blur-xl transition-all duration-300 hover:scale-[1.04] active:scale-95"
+            className="inline-flex items-center justify-center gap-3 w-60 py-4 rounded-2xl font-semibold text-sm text-ivory bg-burgundy/90 hover:bg-ivory/10 border border-ivory/40 hover:border-ivory shadow-lg backdrop-blur-xl transition-all duration-300 hover:scale-[1.03] active:scale-95"
           >
-            <Linkedin className="w-4 h-4 text-cyan-400" />
+            <Linkedin className="w-4 h-4 text-ivory" />
             <span>LinkedIn</span>
-            <ArrowUpRight className="w-4 h-4 text-slate-400" />
+            <ArrowUpRight className="w-4 h-4 text-ivory/75" />
           </a>
         </div>
 
         {/* Levitating 3D Feature Stats Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-4xl mx-auto">
-          <div className="animate-float-3d p-5 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-xl backdrop-blur-xl text-left hover:border-cyan-500/40 transition duration-300">
-            <div className="text-xl sm:text-2xl font-black text-cyan-400 flex items-center gap-2 whitespace-nowrap mb-1.5">
-              <GraduationCap className="w-6 h-6 text-cyan-400 shrink-0" />
+          <div className="animate-float-3d p-5 rounded-2xl bg-burgundy/90 border border-ivory/30 hover:border-ivory shadow-xl backdrop-blur-xl text-left transition duration-300">
+            <div className="font-display text-xl sm:text-2xl font-bold text-ivory flex items-center gap-2 whitespace-nowrap mb-1.5">
+              <GraduationCap className="w-6 h-6 text-ivory shrink-0" />
               <span className="whitespace-nowrap">4th Year</span>
             </div>
-            <div className="text-xs text-slate-400 font-medium flex items-center justify-between gap-1">
+            <div className="text-xs text-ivory/75 font-medium flex items-center justify-between gap-1">
               <span className="truncate">B.Tech CSE</span>
-              <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-950/90 text-cyan-300 border border-cyan-500/40 shadow-sm backdrop-blur-md whitespace-nowrap">
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-ivory text-burgundy whitespace-nowrap">
                 CGPA 9.18
               </span>
             </div>
           </div>
 
-          <div className="animate-float-reverse-3d p-5 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-xl backdrop-blur-xl text-left hover:border-fuchsia-500/40 transition duration-300">
-            <div className="text-2xl font-black text-fuchsia-400 flex items-center gap-2">
-              <Briefcase className="w-6 h-6 text-fuchsia-400" />
+          <div className="animate-float-reverse-3d p-5 rounded-2xl bg-burgundy/90 border border-ivory/30 hover:border-ivory shadow-xl backdrop-blur-xl text-left transition duration-300">
+            <div className="font-display text-2xl font-bold text-ivory flex items-center gap-2">
+              <Briefcase className="w-6 h-6 text-ivory shrink-0" />
               <span>SE Intern</span>
             </div>
-            <div className="text-xs text-slate-400 mt-1 font-medium">Software Engineering</div>
+            <div className="text-xs text-ivory/75 mt-1.5 font-medium">Software Engineering</div>
           </div>
 
-          <div className="animate-float-3d p-5 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-xl backdrop-blur-xl text-left hover:border-cyan-500/40 transition duration-300">
-            <div className="text-2xl font-black text-cyan-400 flex items-center gap-2">
-              <Code className="w-6 h-6 text-cyan-400" />
+          <div className="animate-float-3d p-5 rounded-2xl bg-burgundy/90 border border-ivory/30 hover:border-ivory shadow-xl backdrop-blur-xl text-left transition duration-300">
+            <div className="font-display text-2xl font-bold text-ivory flex items-center gap-2">
+              <Code className="w-6 h-6 text-ivory shrink-0" />
               <span>DSA & OOP</span>
             </div>
-            <div className="text-xs text-slate-400 mt-1 font-medium">C++ & Java Solvers</div>
+            <div className="text-xs text-ivory/75 mt-1.5 font-medium">C++ & Java Solvers</div>
           </div>
 
-          <div className="animate-float-reverse-3d p-5 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-xl backdrop-blur-xl text-left hover:border-emerald-500/40 transition duration-300">
-            <div className="text-2xl font-black text-emerald-400 flex items-center gap-2">
-              <Terminal className="w-6 h-6 text-emerald-400" />
+          <div className="animate-float-reverse-3d p-5 rounded-2xl bg-burgundy/90 border border-ivory/30 hover:border-ivory shadow-xl backdrop-blur-xl text-left transition duration-300">
+            <div className="font-display text-2xl font-bold text-ivory flex items-center gap-2">
+              <Terminal className="w-6 h-6 text-ivory shrink-0" />
               <span>MERN & PHP</span>
             </div>
-            <div className="text-xs text-slate-400 mt-1 font-medium">Full Stack & Backend</div>
+            <div className="text-xs text-ivory/75 mt-1.5 font-medium">Full Stack & Backend</div>
           </div>
         </div>
       </div>

@@ -137,7 +137,7 @@ export default function ThreeDCard({
           className="pointer-events-none absolute inset-0 rounded-inherit overflow-hidden transition-opacity duration-300 z-50"
           style={{
             opacity: glare.opacity,
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 60%)`,
+            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,240,220,0.28) 0%, rgba(255,240,220,0) 60%)`,
             borderRadius: "inherit",
           }}
         />

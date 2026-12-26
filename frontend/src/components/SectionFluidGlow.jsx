@@ -143,11 +143,11 @@ export default function SectionFluidGlow({ containerRef }) {
     <div
       ref={glowRef}
       className={`pointer-events-none absolute top-0 left-0 rounded-full transition-opacity duration-700 ease-out z-0 hidden sm:block ${
-        isVisible && isInViewport ? "opacity-45" : "opacity-0"
+        isVisible && isInViewport ? "opacity-25" : "opacity-0"
       }
       w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96
-      bg-gradient-to-tr from-purple-600 via-indigo-500 to-blue-500
-      blur-[80px] sm:blur-[100px] md:blur-[130px]`}
+      bg-ivory/50
+      blur-[90px] sm:blur-[110px] md:blur-[140px]`}
       style={{
         willChange: "transform, opacity",
       }}
