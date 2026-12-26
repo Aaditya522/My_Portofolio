@@ -9,6 +9,7 @@ import {
   Plus,
   Trash2,
   CheckCircle,
+  AlertCircle,
   FileText,
   Github,
   Linkedin,
@@ -354,7 +355,11 @@ export default function EditPortfolioModal() {
                   : "bg-ivory text-burgundy border-2 border-dashed border-burgundy"
               }`}
             >
-              <CheckCircle className="w-4 h-4 shrink-0" />
+              {saveStatus.type === "success" ? (
+                <CheckCircle className="w-4 h-4 shrink-0" />
+              ) : (
+                <AlertCircle className="w-4 h-4 shrink-0" />
+              )}
               <span>{saveStatus.text}</span>
             </div>
           )}
