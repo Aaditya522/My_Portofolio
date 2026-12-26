@@ -162,7 +162,7 @@ const cybershieldProject = {
     "Docker",
   ],
   githubUrl: "https://github.com/Aaditya522/Cybershield",
-  demoUrl: "https://github.com/Aaditya522/Cybershield",
+  demoUrl: "https://cybershield-frontend-gilt-nine.vercel.app",
 };
 
 const defaultInitialProjects = [cybershieldProject];
@@ -190,7 +190,7 @@ export const getPortfolioProfile = async (req, res) => {
         email: "aadityabansal522@gmail.com",
         skills: defaultInitialSkills,
         projects: defaultInitialProjects,
-        seededProjects: ["proj_cybershield"],
+        seededProjects: ["proj_cybershield", "proj_cybershield_live_url_v1"],
       });
     } else {
       // One-time idempotent seed for CyberShield into existing DB profiles
@@ -209,6 +209,27 @@ export const getPortfolioProfile = async (req, res) => {
           profile.markModified("projects");
         }
         profile.set("seededProjects", [...seededProjects, "proj_cybershield"]);
+        profile.markModified("seededProjects");
+        await profile.save();
+      } else if (!seededProjects.includes("proj_cybershield_live_url_v1")) {
+        // One-time update to point existing CyberShield card to the live Vercel workspace URL
+        const existingProjects = Array.isArray(profile.projects) ? profile.projects : [];
+        let changed = false;
+        const updatedProjects = existingProjects.map((p) => {
+          const isCybershield =
+            p.id === "proj_cybershield" ||
+            (p.title || "").trim().toLowerCase() === "cybershield";
+          if (isCybershield && (!p.demoUrl || p.demoUrl === "https://github.com/Aaditya522/Cybershield")) {
+            changed = true;
+            return { ...p, demoUrl: cybershieldProject.demoUrl };
+          }
+          return p;
+        });
+        if (changed) {
+          profile.projects = updatedProjects;
+          profile.markModified("projects");
+        }
+        profile.set("seededProjects", [...seededProjects, "proj_cybershield_live_url_v1"]);
         profile.markModified("seededProjects");
         await profile.save();
       }

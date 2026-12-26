@@ -165,7 +165,7 @@ export default function ProjectsSection() {
                           rel={project.demoUrl?.startsWith("http") ? "noopener noreferrer" : undefined}
                           className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs text-burgundy bg-ivory hover:bg-ivory/90 shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-95"
                         >
-                          <span>{project.demoUrl?.startsWith("http") ? "View Project" : "Try Workspace"}</span>
+                          <span>Try Workspace</span>
                           <ArrowUpRight className="w-4 h-4" />
                         </a>
                         <a

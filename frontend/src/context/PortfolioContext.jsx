@@ -43,7 +43,7 @@ const defaultProfileState = {
         "Docker",
       ],
       githubUrl: "https://github.com/Aaditya522/Cybershield",
-      demoUrl: "https://github.com/Aaditya522/Cybershield",
+      demoUrl: "https://cybershield-frontend-gilt-nine.vercel.app",
     },
   ],
 };
