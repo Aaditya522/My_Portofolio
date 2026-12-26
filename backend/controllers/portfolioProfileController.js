@@ -139,6 +139,34 @@ const defaultInitialSkills = [
   },
 ];
 
+const cybershieldProject = {
+  id: "proj_cybershield",
+  title: "CyberShield",
+  category: "AI Cybersecurity & Mini-SOC",
+  description:
+    "AI-powered personal cybersecurity, scam intelligence, and mini-SOC platform consolidating multi-vector threat scanning, real-time risk scoring, and automated incident correlation into a unified dashboard.",
+  features: [
+    "Multi-vector scanning for emails (IMAP), URLs, files & credentials",
+    "Python FastAPI AI engine for phishing, domain entropy & scam clustering",
+    "AES-256-GCM encrypted password vault & zero-plaintext security controls",
+    "Mini-SOC incident correlation with real-time SSE alerts & telemetry charts",
+  ],
+  techStack: [
+    "React 19",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Python",
+    "FastAPI",
+    "Tailwind CSS",
+    "Docker",
+  ],
+  githubUrl: "https://github.com/Aaditya522/Cybershield",
+  demoUrl: "https://github.com/Aaditya522/Cybershield",
+};
+
+const defaultInitialProjects = [cybershieldProject];
+
 // @desc    Get portfolio profile
 // @route   GET /api/portfolio-profile
 // @access  Public
@@ -161,7 +189,29 @@ export const getPortfolioProfile = async (req, res) => {
         linkedinUrl: "https://linkedin.com",
         email: "aadityabansal522@gmail.com",
         skills: defaultInitialSkills,
+        projects: defaultInitialProjects,
+        seededProjects: ["proj_cybershield"],
       });
+    } else {
+      // One-time idempotent seed for CyberShield into existing DB profiles
+      const seededProjects = Array.isArray(profile.get("seededProjects"))
+        ? profile.get("seededProjects")
+        : [];
+      if (!seededProjects.includes("proj_cybershield")) {
+        const existingProjects = Array.isArray(profile.projects) ? profile.projects : [];
+        const alreadyExists = existingProjects.some(
+          (p) =>
+            p.id === "proj_cybershield" ||
+            (p.title || "").trim().toLowerCase() === "cybershield"
+        );
+        if (!alreadyExists) {
+          profile.projects = [...existingProjects, cybershieldProject];
+          profile.markModified("projects");
+        }
+        profile.set("seededProjects", [...seededProjects, "proj_cybershield"]);
+        profile.markModified("seededProjects");
+        await profile.save();
+      }
     }
     res.json(profile);
   } catch (error) {

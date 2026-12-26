@@ -19,7 +19,33 @@ const defaultProfileState = {
   email: "aadityabansal522@gmail.com",
   avatarUrl: "",
   skills: [],
-  projects: [],
+  projects: [
+    {
+      id: "proj_cybershield",
+      title: "CyberShield",
+      category: "AI Cybersecurity & Mini-SOC",
+      description:
+        "AI-powered personal cybersecurity, scam intelligence, and mini-SOC platform consolidating multi-vector threat scanning, real-time risk scoring, and automated incident correlation into a unified dashboard.",
+      features: [
+        "Multi-vector scanning for emails (IMAP), URLs, files & credentials",
+        "Python FastAPI AI engine for phishing, domain entropy & scam clustering",
+        "AES-256-GCM encrypted password vault & zero-plaintext security controls",
+        "Mini-SOC incident correlation with real-time SSE alerts & telemetry charts",
+      ],
+      techStack: [
+        "React 19",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Python",
+        "FastAPI",
+        "Tailwind CSS",
+        "Docker",
+      ],
+      githubUrl: "https://github.com/Aaditya522/Cybershield",
+      demoUrl: "https://github.com/Aaditya522/Cybershield",
+    },
+  ],
 };
 
 export const PortfolioProvider = ({ children }) => {

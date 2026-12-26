@@ -161,9 +161,11 @@ export default function ProjectsSection() {
                       <div className="flex items-center gap-3">
                         <a
                           href={project.demoUrl || "/login"}
+                          target={project.demoUrl?.startsWith("http") ? "_blank" : undefined}
+                          rel={project.demoUrl?.startsWith("http") ? "noopener noreferrer" : undefined}
                           className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs text-burgundy bg-ivory hover:bg-ivory/90 shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-95"
                         >
-                          <span>Try Workspace</span>
+                          <span>{project.demoUrl?.startsWith("http") ? "View Project" : "Try Workspace"}</span>
                           <ArrowUpRight className="w-4 h-4" />
                         </a>
                         <a
